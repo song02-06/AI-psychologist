@@ -1,0 +1,100 @@
+<mxfile host="Electron">
+  <diagram id="06" name="斐思同行 · 关键接口与交互链路">
+    <mxGraphModel dx="-61" dy="408" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="600" pageHeight="577" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;" value="&lt;font face=&quot;微软雅黑&quot;&gt;&lt;font style=&quot;color: rgb(37, 54, 64); font-size: 15px; font-weight: bold;&quot;&gt;01&lt;/font&gt;&lt;br style=&quot;color: rgb(37, 54, 64); font-size: 14px;&quot;&gt;&lt;font style=&quot;color: rgb(37, 54, 64); font-size: 14px;&quot;&gt;建连授权&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="80" x="790" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;" value="&lt;font face=&quot;微软雅黑&quot;&gt;&lt;font style=&quot;color: rgb(37, 54, 64); font-size: 15px; font-weight: bold;&quot;&gt;02&lt;/font&gt;&lt;br style=&quot;color: rgb(37, 54, 64); font-size: 14px;&quot;&gt;&lt;font style=&quot;color: rgb(37, 54, 64); font-size: 14px;&quot;&gt;上传触发&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="80" x="790" y="147" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;" value="&lt;font face=&quot;微软雅黑&quot;&gt;&lt;font style=&quot;color: rgb(37, 54, 64); font-size: 15px; font-weight: bold;&quot;&gt;03&lt;/font&gt;&lt;br style=&quot;color: rgb(37, 54, 64); font-size: 14px;&quot;&gt;&lt;font style=&quot;color: rgb(37, 54, 64); font-size: 14px;&quot;&gt;本地分析&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="80" x="790" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;" value="&lt;font face=&quot;微软雅黑&quot;&gt;&lt;font style=&quot;color: rgb(37, 54, 64); font-size: 15px; font-weight: bold;&quot;&gt;04&lt;/font&gt;&lt;br style=&quot;color: rgb(37, 54, 64); font-size: 14px;&quot;&gt;&lt;font style=&quot;color: rgb(37, 54, 64); font-size: 14px;&quot;&gt;生成合成&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="80" x="790" y="281" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;" value="&lt;font face=&quot;微软雅黑&quot;&gt;&lt;font style=&quot;color: rgb(37, 54, 64); font-size: 15px; font-weight: bold;&quot;&gt;05&lt;/font&gt;&lt;br style=&quot;color: rgb(37, 54, 64); font-size: 14px;&quot;&gt;&lt;font style=&quot;color: rgb(37, 54, 64); font-size: 14px;&quot;&gt;实时回传&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="80" x="790" y="348" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;" value="&lt;font face=&quot;微软雅黑&quot;&gt;&lt;font style=&quot;color: rgb(37, 54, 64); font-size: 15px; font-weight: bold;&quot;&gt;06&lt;/font&gt;&lt;br style=&quot;color: rgb(37, 54, 64); font-size: 14px;&quot;&gt;&lt;font style=&quot;color: rgb(37, 54, 64); font-size: 14px;&quot;&gt;落库留痕&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="80" x="790" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-24" edge="1" parent="1" source="AymSs7yKzWXD2WGQ1WXJ-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="AymSs7yKzWXD2WGQ1WXJ-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;" value="&lt;font face=&quot;微软雅黑&quot;&gt;用户端&amp;nbsp;&lt;/font&gt;&lt;div&gt;&lt;code dir=&quot;ltr&quot; style=&quot;&quot;&gt;&lt;font face=&quot;微软雅黑&quot;&gt;vc_start + consent&lt;/font&gt;&lt;/code&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="160" x="880" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-25" edge="1" parent="1" source="AymSs7yKzWXD2WGQ1WXJ-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="AymSs7yKzWXD2WGQ1WXJ-19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;" value="&lt;font face=&quot;微软雅黑&quot;&gt;用户端&amp;nbsp;&lt;/font&gt;&lt;div&gt;&lt;font face=&quot;微软雅黑&quot;&gt;&amp;nbsp;&lt;/font&gt;&lt;code dir=&quot;ltr&quot; style=&quot;&quot;&gt;&lt;font face=&quot;微软雅黑&quot;&gt;api/vc_audio_upload&lt;/font&gt;&lt;/code&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="160" x="880" y="147" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-26" edge="1" parent="1" source="AymSs7yKzWXD2WGQ1WXJ-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="AymSs7yKzWXD2WGQ1WXJ-20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;" value="&lt;font face=&quot;微软雅黑&quot;&gt;平台后端&lt;/font&gt;&lt;div&gt;&lt;font face=&quot;微软雅黑&quot;&gt;进程内调用&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="160" x="880" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-27" edge="1" parent="1" source="AymSs7yKzWXD2WGQ1WXJ-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="AymSs7yKzWXD2WGQ1WXJ-21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;" value="&lt;font face=&quot;微软雅黑&quot;&gt;平台后端&amp;nbsp;&lt;/font&gt;&lt;div&gt;&lt;font face=&quot;微软雅黑&quot;&gt;教练上下文&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="160" x="880" y="281" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-28" edge="1" parent="1" source="AymSs7yKzWXD2WGQ1WXJ-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="AymSs7yKzWXD2WGQ1WXJ-22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;" value="&lt;font face=&quot;微软雅黑&quot;&gt;平台后端&amp;nbsp;&lt;/font&gt;&lt;div&gt;&lt;font face=&quot;微软雅黑&quot;&gt;&amp;nbsp;&lt;/font&gt;&lt;code dir=&quot;ltr&quot; style=&quot;&quot;&gt;&lt;font face=&quot;微软雅黑&quot;&gt;vc_llm_token&lt;/font&gt;&lt;/code&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="160" x="880" y="348" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-29" edge="1" parent="1" source="AymSs7yKzWXD2WGQ1WXJ-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="AymSs7yKzWXD2WGQ1WXJ-23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;" value="&lt;font face=&quot;微软雅黑&quot;&gt;平台后端&lt;/font&gt;&lt;div&gt;&lt;span style=&quot;font-family: 微软雅黑; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;异步写入&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="160" x="880" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;" value="&lt;font face=&quot;微软雅黑&quot;&gt;平台后端&amp;nbsp;&lt;/font&gt;&lt;div&gt;&lt;code dir=&quot;ltr&quot;&gt;&lt;font face=&quot;微软雅黑&quot;&gt;consent_records&lt;/font&gt;&lt;/code&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="160" x="1160" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;" value="&lt;font face=&quot;微软雅黑&quot;&gt;平台后端&amp;nbsp;&lt;/font&gt;&lt;div&gt;&lt;code dir=&quot;ltr&quot;&gt;&lt;font face=&quot;微软雅黑&quot;&gt;vc_audio_end&lt;/font&gt;&lt;/code&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="160" x="1160" y="147" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;" value="&lt;font face=&quot;微软雅黑&quot;&gt;本地 AI&amp;nbsp;&lt;/font&gt;&lt;div&gt;&lt;code dir=&quot;ltr&quot;&gt;&lt;font face=&quot;微软雅黑&quot;&gt;四大模型&lt;/font&gt;&lt;/code&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="160" x="1160" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;" value="&lt;font face=&quot;微软雅黑&quot;&gt;外部服务&lt;/font&gt;&lt;div&gt;&lt;font face=&quot;微软雅黑&quot;&gt;&amp;nbsp;&lt;code dir=&quot;ltr&quot; style=&quot;&quot;&gt;Dify · DeepSeek&lt;/code&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="160" x="1160" y="281" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;" value="&lt;font face=&quot;微软雅黑&quot;&gt;用户端&amp;nbsp;&lt;/font&gt;&lt;div&gt;&lt;code dir=&quot;ltr&quot;&gt;&lt;font face=&quot;微软雅黑&quot;&gt;vc_tts_chunk&lt;/font&gt;&lt;/code&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="160" x="1160" y="348" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;" value="&lt;font face=&quot;微软雅黑&quot;&gt;数据存储&amp;nbsp;&lt;/font&gt;&lt;div&gt;&lt;font face=&quot;微软雅黑&quot;&gt;&amp;nbsp;&lt;/font&gt;&lt;code dir=&quot;ltr&quot; style=&quot;&quot;&gt;&lt;font face=&quot;微软雅黑&quot;&gt;analysis_records&lt;/font&gt;&lt;/code&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="160" x="1160" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-32" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" value="&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Socket.IO&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="1060" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-33" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" value="&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;HTTPS&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="1060" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-37" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" value="&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;HTTP&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="1060" y="161" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-38" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" value="&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;进程内&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="1060" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-40" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" value="&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Socket.IO&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="1060" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="AymSs7yKzWXD2WGQ1WXJ-41" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" value="&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;数据库&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="1060" y="429" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

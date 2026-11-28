@@ -1,0 +1,31 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+sqlalchemy>=2.0.30
+alembic>=1.13.0
+pymysql>=1.1.0
+cryptography>=42.0.0
+bcrypt>=4.1.0
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+python-dotenv>=1.0.0
+PyJWT>=2.8.0
+python-multipart>=0.0.9
+# Socket.IO 服务端：app/main.py 顶层 import socketio，属于核心运行时依赖
+python-socketio>=5.11.0
+# 上游 LLM（DeepSeek 兜底直连）与自检脚本的 HTTP 客户端
+requests>=2.31.0
+# 心理教练对话工作流（app/services/ai_lab/coach_flow）的异步客户端：
+# 流式 SSE、超时与连接池都直接用它，必须显式声明，不能依赖别的包间接带入
+httpx>=0.27.0
+# 知识库检索（kb_cards）中文分词：实时通话的 knowledge_context 依赖它
+jieba>=0.42.1
+# 文本情感路由在 app/main.py 启动时会被导入；numpy 是其中的轻量运行依赖，
+# 不能只依赖可选 AI 环境临时提供。
+numpy>=2.0.0
+APScheduler>=3.10,<4
+redis>=5.0.0
+bleach>=6.0.0
+asyncmy>=0.2.9
+prometheus-client>=0.20.0
+# Windows / 精简容器中的 zoneinfo 业务时区数据
+tzdata>=2024.1

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <!-- 首帧底色 + 预取背景图：样式表还没到时画布不该先白一下（data-first-paint） -->
+    <style data-first-paint>
+      html {
+        background: #f7f5f4;
+      }
+    </style>
+    <link rel="preload" as="image" href="assets/unseen/mountains-desktop-hd.webp" media="(min-width: 768px)" />
+    <link rel="preload" as="image" href="assets/unseen/mountains-mobile-hd.webp" media="(max-width: 767px)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>心澄 · 心有回响，慢慢澄明</title>
+    <meta
+      name="description"
+      content="心澄：用对话梳理心情，用记录看见自己。AI 自我教练、情绪日记，以及经审核的真人教练。"
+    />
+    <meta name="theme-color" content="#f7f5f4" />
+    <link rel="icon" href="assets/unseen/xincheng-logo.png" type="image/png" />
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/fonts.css" />
+    <link rel="stylesheet" href="styles/display-font.css" />
+    <link rel="stylesheet" href="styles/ui.css" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/unseen.css" />
+    <link rel="stylesheet" href="styles/navigation.css" />
+    <link rel="stylesheet" href="styles/home.css" />
+    <link rel="preload" href="fonts/ma-shan-zheng-display.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class="unseen-home">
+    <script src="scripts/api.js"></script>
+    <script src="scripts/auth-guard.js"></script>
+    <script src="scripts/session-nav.js"></script>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="masthead">
+      <div class="wrap masthead__inner">
+        <a class="brand" href="index.html" aria-label="心澄 首页">
+          <img class="brand__mark" src="assets/unseen/xincheng-logo.png" width="106" height="100" alt="" aria-hidden="true" />
+          <span class="brand__name">心澄</span>
+        </a>
+
+        <nav class="nav" aria-label="主导航">
+          <ul class="nav__list">
+            <li><a class="nav__link is-current" href="index.html" aria-current="page">首页</a></li>
+            <li><a class="nav__link" href="self-coaching.html">自我教练</a></li>
+            <li><a class="nav__link" href="emotion-journal.html">情绪日记</a></li>
+            <li><a class="nav__link" href="coaches.html">真人教练</a></li>
+            <li><a class="nav__link" href="articles.html">科普中心</a></li>
+          </ul>
+        </nav>
+
+        <div class="masthead__actions">
+          <a class="link-quiet" href="register.html">注册</a>
+          <a class="btn btn--yellow" href="login.html">
+            <span class="btn__label" data-session-label>开始登录</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero__inner">
+          <div class="hero__copy">
+            <p class="hero__eyebrow">给自己一段慢下来的时间</p>
+            <h1 class="hero__title" id="hero-title"><span>心有回响</span><span>慢慢澄明</span></h1>
+            <p class="hero__lede">不必时刻坚强，也不用急着找到答案。<br />在这里，聊聊心事，重新靠近自己。</p>
+            <div class="hero__actions">
+              <a class="btn home-primary" href="self-coaching.html">开始自我对话 <span aria-hidden="true">↗</span></a>
+              <a class="home-text-link" href="emotion-journal.html">写下此刻心情 <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div class="hero__visual">
+            <picture class="hero__scene" aria-hidden="true">
+              <source media="(max-width: 767px)" srcset="assets/unseen/mountains-mobile-hd.webp" />
+              <img src="assets/unseen/mountains-desktop-hd.webp" width="1672" height="941" alt="" fetchpriority="high" decoding="async" />
+            </picture>
+            <img class="hero__companion" src="assets/unseen/companion-rest.webp" width="250" height="170" alt="一只安静陪伴你的小猫" />
+          </div>
+        </div>
+      </section>
+
+      <section class="home-services wrap" aria-labelledby="services-title">
+        <div class="home-section-heading">
+          <h2 id="services-title">从此刻开始，照顾自己。</h2>
+          <p>选择适合你的方式，每一步，都按自己的节奏。</p>
+        </div>
+        <div class="home-services__grid">
+          <a class="service-card service-card--conversation" href="self-coaching.html">
+            <div class="service-card__copy"><span class="service-card__label">AI 自我教练</span><h3>说出来，<br />心事就轻了一点。</h3><p>一个随时愿意倾听的空间，<br />陪你梳理思绪，发现新的可能。</p><span class="service-card__action">聊一聊 <span aria-hidden="true">↗</span></span></div>
+            <img src="assets/unseen/cat-attentive.webp" width="220" height="240" loading="lazy" alt="" />
+          </a>
+          <a class="service-card service-card--journal" href="emotion-journal.html">
+            <div class="service-card__copy"><span class="service-card__label">情绪日记</span><h3>让每一种情绪，<br />都有安放的地方。</h3><p>记录当下的感受，<br />慢慢读懂自己的情绪起伏。</p><span class="service-card__action">记下今天 <span aria-hidden="true">↗</span></span></div>
+            <img src="assets/unseen/cat-writing.webp" width="210" height="230" loading="lazy" alt="" />
+          </a>
+          <a class="service-card service-card--coaches" href="coaches.html">
+            <div class="service-card__copy"><span class="service-card__label">真人教练</span><h3>有些路，可以一起走。</h3><p>与经审核的教练对话，获得一对一的支持。</p><span class="service-card__action">认识教练 <span aria-hidden="true">↗</span></span></div>
+            <img src="assets/unseen/still-chairs.webp" width="190" height="190" loading="lazy" alt="" />
+          </a>
+          <a class="service-card service-card--articles" href="articles.html">
+            <div class="service-card__copy"><span class="service-card__label">科普中心</span><h3>多懂一点，释然一点。</h3><p>从心理学的小知识中，找到日常的启发。</p><span class="service-card__action">随心读读 <span aria-hidden="true">↗</span></span></div>
+            <img src="assets/unseen/still-books.webp" width="170" height="190" loading="lazy" alt="" />
+          </a>
+        </div>
+      </section>
+
+      <section class="home-pause wrap" aria-labelledby="pause-title">
+        <img src="assets/unseen/still-plant.webp" width="180" height="220" loading="lazy" alt="" />
+        <div><h2 id="pause-title">不必急着变好，先听听自己。</h2><p>心澄陪你留意微小的感受，也看见慢慢发生的成长。</p><a class="home-text-link" href="how-to-use.html">初次见面，了解心澄 <span aria-hidden="true">↗</span></a></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <p class="footer__hotline">
+          心理援助热线 <a href="tel:12356">12356</a>
+          <span class="footer__hint">如有危机或伤害自己的念头，请立即拨打热线，或前往就近医院急诊。</span>
+        </p>
+        <p class="footer__note">AI 陪伴不能替代专业诊疗，也不做任何医疗诊断。</p>
+        <nav class="footer__links" aria-label="法务信息">
+          <a href="terms.html">服务条款</a>
+          <span aria-hidden="true">·</span>
+          <a href="terms.html">隐私政策</a>
+        </nav>
+        <p class="footer__note footer__note--demo">© 2026 心澄 · 设计演示稿：教练信息与测评数据为示例内容</p>
+      </div>
+    </footer>
+  </body>
+</html>

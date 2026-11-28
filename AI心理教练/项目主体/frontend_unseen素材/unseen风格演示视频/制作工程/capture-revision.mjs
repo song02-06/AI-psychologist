@@ -1,0 +1,13 @@
+import { createRequire } from 'node:module';
+import {fileURLToPath} from 'node:url';
+const {chromium}=createRequire(new URL('../../frontend_unseen/package.json',import.meta.url))('playwright');
+import {resolve} from 'node:path';
+const root=fileURLToPath(new URL('.',import.meta.url));
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const page=await browser.newPage({viewport:{width:1530,height:800}});
+await page.goto('http://127.0.0.1:5192/self-coaching.html?live=1');
+await page.waitForTimeout(2500);
+const b=page.getByRole('button',{name:'我已知晓，开始使用'});if(await b.isVisible())await b.click();
+await page.screenshot({path:root+'/检查/自我教练重采.png'});
+console.log((await page.locator('body').innerText()).slice(0,2200));
+await browser.close();

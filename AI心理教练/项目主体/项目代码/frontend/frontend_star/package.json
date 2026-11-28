@@ -1,0 +1,10 @@
+{
+  "name": "feisi-tongxing-frontend-star",
+  "private": true,
+  "scripts": {
+    "dev": "vite"
+  },
+  "devDependencies": {
+    "vite": "^6.4.4"
+  }
+}

@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram id="07" name="数据保留与用户操作">
+    <mxGraphModel grid="1" gridSize="10" page="0" pageWidth="600" pageHeight="684" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="canvas" value="" vertex="1" parent="1" style="rounded=0;container=1;pointerEvents=0;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="0" y="0" width="600" height="684" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="数据保留与用户操作" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f3f5f6;strokeColor=#75828a;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;fontColor=#52616b;spacing=0;">
+          <mxGeometry x="24" y="12" width="552" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="依据本地静态代码与脚本核查｜配置默认值不等于线上已启用" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f3f5f6;strokeColor=#75828a;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;fillColor=none;strokeColor=none;align=left;fontColor=#52616b;spacing=0;">
+          <mxGeometry x="24" y="44" width="552" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="h1" value="&lt;font style=&quot;font-size:16px;font-weight:bold;&quot;&gt;数据类型&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#eef4fa;strokeColor=#557b9b;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="24" y="92" width="136" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" value="&lt;font style=&quot;font-size:16px;font-weight:bold;&quot;&gt;存放位置与处理规则&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#eef4fa;strokeColor=#557b9b;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="172" y="92" width="254" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" value="&lt;font style=&quot;font-size:16px;font-weight:bold;&quot;&gt;实现状态&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#eef4fa;strokeColor=#557b9b;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="438" y="92" width="138" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="r0a" value="&lt;font style=&quot;font-size:16px;font-weight:bold;&quot;&gt;原始音频&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fff5e8;strokeColor=#ac8048;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="24" y="136" width="136" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r0b" value="&lt;font style=&quot;font-size:14px;&quot;&gt;系统临时目录 vc_uploads&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px;&quot;&gt;处理结束后删除&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fff5e8;strokeColor=#ac8048;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="172" y="136" width="254" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r0c" value="&lt;font style=&quot;font-size:16px;font-weight:bold;&quot;&gt;已实现&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f3f5f6;strokeColor=#75828a;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="438" y="136" width="138" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r1a" value="&lt;font style=&quot;font-size:16px;font-weight:bold;&quot;&gt;摄像头帧&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#eef4fa;strokeColor=#557b9b;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="24" y="216" width="136" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r1b" value="&lt;font style=&quot;font-size:14px;&quot;&gt;内存缓冲参与本轮分析&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px;&quot;&gt;不落盘，会话结束释放&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#eef4fa;strokeColor=#557b9b;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="172" y="216" width="254" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r1c" value="&lt;font style=&quot;font-size:16px;font-weight:bold;&quot;&gt;已实现&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f3f5f6;strokeColor=#75828a;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="438" y="216" width="138" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r2a" value="&lt;font style=&quot;font-size:16px;font-weight:bold;&quot;&gt;会话与成长记录&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#edf5ef;strokeColor=#547b62;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="24" y="296" width="136" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r2b" value="&lt;font style=&quot;font-size:14px;&quot;&gt;对话留痕、情绪日记与行动回顾&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px;&quot;&gt;具体保留期需单独明确&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#edf5ef;strokeColor=#547b62;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="172" y="296" width="254" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r2c" value="&lt;font style=&quot;font-size:16px;font-weight:bold;&quot;&gt;保留期待核实&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f3f5f6;strokeColor=#75828a;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="438" y="296" width="138" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r3a" value="&lt;font style=&quot;font-size:16px;font-weight:bold;&quot;&gt;数据导出&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#eef4fa;strokeColor=#557b9b;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="24" y="376" width="136" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r3b" value="&lt;font style=&quot;font-size:14px;&quot;&gt;JSON 导出文件有效期 7 天&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px;&quot;&gt;过期导出由维护任务清理&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#eef4fa;strokeColor=#557b9b;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="172" y="376" width="254" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r3c" value="&lt;font style=&quot;font-size:16px;font-weight:bold;&quot;&gt;已实现&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f3f5f6;strokeColor=#75828a;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="438" y="376" width="138" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r4a" value="&lt;font style=&quot;font-size:16px;font-weight:bold;&quot;&gt;数据库备份&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#edf5ef;strokeColor=#547b62;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="24" y="456" width="136" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r4b" value="&lt;font style=&quot;font-size:14px;&quot;&gt;备份脚本默认保留 14 天（可配置）&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px;&quot;&gt;实际执行与部署状态需核实&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#edf5ef;strokeColor=#547b62;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="172" y="456" width="254" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r4c" value="&lt;font style=&quot;font-size:16px;font-weight:bold;&quot;&gt;运行待核实&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f3f5f6;strokeColor=#75828a;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="438" y="456" width="138" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r5a" value="&lt;font style=&quot;font-size:16px;font-weight:bold;&quot;&gt;用户操作&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fff5e8;strokeColor=#ac8048;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="24" y="536" width="136" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r5b" value="&lt;font style=&quot;font-size:14px;&quot;&gt;支持导出、注销等业务操作&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px;&quot;&gt;字段加密与备份删除边界待核实&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fff5e8;strokeColor=#ac8048;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="172" y="536" width="254" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r5c" value="&lt;font style=&quot;font-size:16px;font-weight:bold;&quot;&gt;部分待核实&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f3f5f6;strokeColor=#75828a;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;">
+          <mxGeometry x="438" y="536" width="138" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="&lt;font style=&quot;font-size:14px;&quot;&gt;不把 JWT、访问控制或密码哈希表述为「所有敏感字段已加密」。&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px;&quot;&gt;出图依据本地静态代码与脚本；配置默认值不等于线上已启用。&lt;/font&gt;" vertex="1" parent="canvas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f3f5f6;strokeColor=#75828a;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#253640;align=center;verticalAlign=middle;spacing=9;fontStyle=0;fillColor=none;strokeColor=none;align=left;fontColor=#52616b;spacing=0;">
+          <mxGeometry x="24" y="624" width="552" height="44" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

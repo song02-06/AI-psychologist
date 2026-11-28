@@ -1,0 +1,795 @@
+/* 知心同行 · 情绪日记（画风层）
+
+   这一页的 DOM 全部来自原前端的 Vue 组件 —— `views/EmotionJournalView.vue` 与它带的
+   `MoodFace` / `QuoteBlock` / `EmptyState` / `ErrorBanner`，由 `vue/` 里那份构建编成
+   `scripts/emotion-journal-app.js`。原组件自带的 `<style scoped>` 也在产物里
+   （`scripts/emotion-journal-app.css`），版式、栅格、间距、字号、文案、状态都还是它们的值。
+
+   这份样式只做两件事：
+     1. 把手绘世界铺上去：整页是一张摊在草地上的**手账纸**，纸面方眼用素材库的「方格纸」、
+       书写横线用「横线纸」、页头盖「第一篇日记」印章、今日一句钉一枚图钉；
+     2. **六个心情＝素材库 2.0 的六张表情贴纸** —— 原组件那张小脸是 `MoodFace.vue` 画的 SVG，
+       这里把它压掉，改成同一张贴纸（心情选择器、记录卡、近 30 天分布三处都用同一张）。
+
+   背景是客户端给的 `情绪日记-背景图-更新版.png`（与自我教练页同一张）。 */
+
+/* =====================================================================================
+   0 · 页面框架 —— 一整张手账纸摊在那幅画上
+   ===================================================================================== */
+
+body {
+  /* 和真人教练那一页同一套：**固定背景**（`cover` + `fixed`）—— 按视口算尺寸，页面往下滚
+     是那张纸在画上滑过去，画本身不动。用的图是客户端给的「纯水彩草地版」
+     （2590×1619 的一张纯草地，没有人也没有道具），衬这张手账纸最干净。 */
+  /* 底色取这张图的平均色（#F6F5E3，已含 62% 纸色）：图到了只换纹理，不换颜色 */
+  background: #f6f5e3 url('../assets/field-watercolour.webp') center center / cover fixed no-repeat;
+}
+
+.masthead {
+  position: relative;
+  z-index: 3;
+}
+
+.page {
+  padding-block: 10px 0;
+}
+
+.boot-note {
+  margin: 0;
+  padding: 40px 16px;
+  font-family: var(--font-hand);
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* =====================================================================================
+   1 · 手账纸（原组件的 `.ej-page` 就是这叠纸）
+      （`--color-*` 令牌映射与 Tailwind 替身在 styles/vue-pages.css，与自我教练页共用）
+   ===================================================================================== */
+
+#app .ej-page {
+  position: relative;
+  width: 100%;
+  max-width: 1180px;
+  /* 下边多留一段地：原来这张纸的下沿几乎贴着页脚（差 2px），页面收得太急。
+     80px 的地让纸和页脚之间透出背景的那片草地。 */
+  margin: 10px auto 80px;
+  padding: 46px 50px 54px;
+  background: var(--surface);
+  border: 2px solid var(--ink-line);
+  border-radius: 26px 18px 28px 16px / 18px 28px 16px 26px;
+}
+
+/* 素材库的「方格纸」做纸面：放大到只露纸面本身，不露出素材自带的那圈边框 */
+#app .ej-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url('../assets/prop-grid.webp') center 50% / 190% auto no-repeat;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+/* 纸角钉一枚图钉（素材库的粉色图钉） */
+#app .ej-page::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 34px;
+  width: 20px;
+  height: 26px;
+  background: url('../assets/prop-pin-pink.webp') center / contain no-repeat;
+  translate: 0 -58%;
+  rotate: 6deg;
+  pointer-events: none;
+}
+
+#app .ej-page > *,
+#app .ej-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* 原版那两个装饰光晕（radial-gradient + blur）不属于这套画风 */
+#app .ej-glow {
+  display: none;
+}
+
+/* =====================================================================================
+   2 · 页头：标签 / 标题 / 说明
+      （原版页头右上角什么都没有；上一版这里盖过一枚「第一篇日记」印章，按你的要求去掉了）
+   ===================================================================================== */
+
+#app .ej-header {
+  position: relative;
+  margin-bottom: 26px;
+}
+
+#app .ej-label {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--green-ink);
+  text-transform: none;
+}
+
+#app .ej-title {
+  margin-top: 6px;
+  font-family: var(--font-hand);
+  font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+#app .ej-subtitle {
+  margin-top: 10px;
+  max-width: 44ch;
+  font-size: var(--fs-small);
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+/* =====================================================================================
+   3 · 「来自自我教练」那条提示（原版是 Tailwind 类名的 div，直接按它的类名认）
+   ===================================================================================== */
+
+#app .ej-inner > .bg-pine-soft\/70 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--green-soft);
+  border-radius: 14px 10px 16px 9px / 10px 16px 9px 14px;
+  font-size: var(--fs-small);
+  color: var(--ink);
+}
+
+#app .ej-inner > .bg-pine-soft\/70::before {
+  content: '来自自我教练';
+  flex: 0 0 auto;
+  padding-right: 10px;
+  border-right: 1.5px solid var(--green-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--green-ink);
+}
+
+/* =====================================================================================
+   4 · 记录区：此刻的感觉（六张贴纸）+ 写一句话
+   ===================================================================================== */
+
+#app .ej-write-card {
+  margin-top: 22px;
+  padding: 18px 20px 16px;
+  background: var(--paper);
+  border: 0;
+  border-radius: 20px 14px 22px 13px / 14px 22px 13px 20px;
+  box-shadow: none;
+}
+
+#app .ej-mood-legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-family: var(--font-hand);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+#app .ej-mood-bar {
+  gap: 10px;
+}
+
+#app .ej-mood-pill {
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+}
+
+#app .ej-mood-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 16px -12px rgba(28, 24, 22, 0.5);
+}
+
+/* 选中：一张贴上去的黄便签（原组件内联了一圈彩色光，这里按手绘世界收掉） */
+#app .ej-mood-active {
+  background: var(--yellow-soft);
+  border-color: var(--ink-line);
+  box-shadow: none !important;
+}
+
+#app .ej-mood-icon-wrap {
+  width: 30px;
+  height: 30px;
+}
+
+/* 原组件用 SVG 画的小脸在这里被素材库的贴纸顶掉 */
+#app .ej-mood-icon,
+#app .ej-card-mood-face,
+#app .ej-trend-icon {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+#app .ej-mood-icon > *,
+#app .ej-card-mood-face > *,
+#app .ej-trend-icon > * {
+  display: none;
+}
+
+/* 六张贴纸按心情选择器里的顺序（平静 / 开心 / 焦虑 / 低落 / 烦躁 / 其他） */
+#app .ej-mood-bar > .ej-mood-pill:nth-child(1) .ej-mood-icon { background-image: url('../assets/mood-calm.webp'); }
+#app .ej-mood-bar > .ej-mood-pill:nth-child(2) .ej-mood-icon { background-image: url('../assets/mood-happy.webp'); }
+#app .ej-mood-bar > .ej-mood-pill:nth-child(3) .ej-mood-icon { background-image: url('../assets/mood-anxious.webp'); }
+#app .ej-mood-bar > .ej-mood-pill:nth-child(4) .ej-mood-icon { background-image: url('../assets/mood-low.webp'); }
+#app .ej-mood-bar > .ej-mood-pill:nth-child(5) .ej-mood-icon { background-image: url('../assets/mood-irritable.webp'); }
+#app .ej-mood-bar > .ej-mood-pill:nth-child(6) .ej-mood-icon { background-image: url('../assets/mood-other.webp'); }
+
+#app .ej-mood-label {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--ink-body);
+}
+
+#app .ej-mood-active .ej-mood-label {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* 选中的对勾：素材库那张手绘对勾（原组件是圆形色块 + Phosphor 的对勾） */
+#app .ej-mood-check {
+  width: 17px;
+  height: 17px;
+  margin-left: 2px;
+  background: url('../assets/prop-check.webp') center / contain no-repeat;
+  border-radius: 0;
+  color: transparent;
+}
+
+#app .ej-mood-check svg {
+  display: none;
+}
+
+/* ---- 书写区：素材库的「横线纸」，一条一句 ---- */
+#app .ej-input-wrap {
+  position: relative;
+  margin-top: 14px;
+  padding: 14px 18px 12px;
+  /* 书写区就是一块纸：纸色 + 一圈 1.5px 淡边（正在写时换成 2px 墨线，见下）。
+     上面**不压任何东西** —— 素材库 2.0 那两张「纸」（横线纸 / 方格纸）实测都是
+     透明底的线稿（不透明像素只占 11.6% / 18.7%，全是线与边，纸面 alpha=0），
+     它们没有纸纹可留，唯一会露出来的就是线，所以一张都不铺。 */
+  background: var(--surface);
+  border-radius: 16px 11px 18px 10px / 11px 18px 10px 16px;
+  box-shadow: inset 0 0 0 1.5px var(--hairline);
+  transition: box-shadow 160ms var(--ease-out);
+}
+
+/* 正在写的时候：焦点提示画成手绘世界里的墨线 —— 原来那圈是全站的焦点色（深绿 #2f6b4f），
+   压在纸上不好看。书写区整块纸自己框起来，提示照样清清楚楚（2px 墨线，对比度够）。 */
+#app .ej-input-wrap:focus-within {
+  box-shadow: inset 0 0 0 2px var(--ink-line);
+}
+
+/* 书写区里一个字：纸，没有线。 */
+#app .ej-textarea {
+  position: relative;
+  z-index: 1;
+  min-height: 62px;
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--font-hand);
+  font-size: 1.125rem;
+  line-height: 1.95;
+  color: var(--ink);
+}
+
+#app .ej-textarea::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.85;
+}
+
+#app .ej-textarea:focus {
+  border-color: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+#app .ej-textarea:focus-visible {
+  outline: none;
+}
+
+#app .ej-input-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 8px;
+}
+
+#app .ej-char-count {
+  font-size: var(--fs-label);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 「记录此刻」：手绘按钮 */
+#app .ej-submit-btn {
+  height: auto;
+  min-height: 42px;
+  padding: 8px 22px;
+  border: 2px solid var(--ink-line);
+  border-radius: 44px 36px 46px 34px / 36px 46px 34px 44px;
+  background: var(--green);
+  font-family: var(--font-hand);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+
+#app .ej-submit-btn:hover:not(:disabled) {
+  transform: none;
+  background: var(--green-deep);
+  box-shadow: none;
+}
+
+#app .ej-submit-btn:disabled {
+  background: var(--paper);
+  border-color: var(--hairline);
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+/* ---- AI 回应：写完之后贴回来的一张纸条 ---- */
+#app .ej-feedback {
+  margin-top: 16px;
+  padding: 13px 18px;
+  background: var(--lilac);
+  border-left: 0;
+  border-radius: 16px 11px 18px 10px / 11px 18px 10px 16px;
+  rotate: -0.5deg;
+}
+
+#app .ej-feedback-text {
+  font-family: var(--font-hand);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  font-style: normal;
+}
+
+/* =====================================================================================
+   5 · 小标题（月历 / 记录 / 统计）
+   ===================================================================================== */
+
+#app .ej-section {
+  margin-top: 34px;
+}
+
+#app .ej-section-head {
+  margin-bottom: 12px;
+}
+
+#app .ej-section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--green-ink);
+  text-transform: none;
+  opacity: 1;
+}
+
+#app .ej-section-title {
+  margin-top: 3px;
+  font-family: var(--font-hand);
+  font-size: var(--fs-h2);
+  color: var(--ink);
+}
+
+#app .ej-duo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  align-items: start;
+}
+
+/* =====================================================================================
+   6 · 月历：一张纸卡，今天那格圈一下（素材库的圈注）
+   ===================================================================================== */
+
+#app .ej-month-nav {
+  gap: 8px;
+}
+
+#app .ej-nav-btn {
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--ink-line);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+#app .ej-nav-btn:hover {
+  background: var(--yellow);
+  border-color: var(--ink-line);
+  color: var(--ink);
+}
+
+#app .ej-month-label {
+  font-family: var(--font-hand);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+#app .ej-calendar-card {
+  max-width: none;
+  padding: 16px 18px 14px;
+  background: var(--surface);
+  border: 2px solid var(--ink-line);
+  border-radius: 18px 12px 20px 11px / 12px 20px 11px 18px;
+}
+
+#app .ej-cal-weekdays {
+  margin-bottom: 4px;
+}
+
+#app .ej-cal-wd {
+  padding-bottom: 4px;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+#app .ej-cal-grid {
+  gap: 3px;
+}
+
+#app .ej-cal-cell {
+  position: relative;
+  gap: 2px;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink-muted);
+}
+
+#app .ej-cal-cell:hover:not(.ej-cal-empty) {
+  background: var(--paper);
+}
+
+#app .ej-cal-day-num {
+  font-size: 0.75rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+#app .ej-cal-mood-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+/* 今天：素材库的圈注圈一下 */
+#app .ej-cal-today {
+  background: none;
+}
+
+#app .ej-cal-today::before {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  background: url('../assets/prop-circle.webp') center / contain no-repeat;
+  opacity: 0.55;
+  rotate: -8deg;
+  pointer-events: none;
+}
+
+#app .ej-cal-today .ej-cal-day-num {
+  position: relative;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* 选中某天：一张黄便签 */
+#app .ej-cal-selected {
+  background: var(--yellow-soft);
+  box-shadow: inset 0 0 0 1.5px var(--ink-line);
+}
+
+#app .ej-cal-selected .ej-cal-day-num {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+#app .ej-cal-hint {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--hairline);
+  font-size: var(--fs-label);
+  color: var(--ink-muted);
+}
+
+/* 骨架屏（数据到之前那一瞬）：纸色方块，不用原版的灰条 */
+#app .ej-cal-skeleton {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+#app .ej-cal-dot-skel,
+#app .ej-card-skel {
+  aspect-ratio: 1;
+  background: var(--paper);
+  border-radius: 10px;
+}
+
+#app .ej-card-skel {
+  aspect-ratio: auto;
+  height: 96px;
+  border-radius: 16px 12px 18px 11px / 12px 18px 11px 16px;
+}
+
+#app .ej-list-skeleton {
+  display: grid;
+  gap: 14px;
+}
+
+/* =====================================================================================
+   7 · 心情记录：一条一张纸
+   ===================================================================================== */
+
+#app .ej-journal-list {
+  gap: 14px;
+  margin-top: 0;
+}
+
+#app .ej-journal-card {
+  gap: 14px;
+  padding: 18px 18px 16px;
+  background: var(--surface);
+  border: 0;
+  border-radius: 16px 12px 18px 11px / 12px 18px 11px 16px;
+  box-shadow: 0 14px 20px -15px rgba(28, 24, 22, 0.45);
+}
+
+#app .ej-journal-card:nth-child(2) {
+  rotate: 0.4deg;
+}
+
+#app .ej-journal-card:nth-child(3) {
+  rotate: -0.5deg;
+}
+
+#app .ej-journal-card:hover {
+  transform: none;
+  box-shadow: 0 14px 20px -15px rgba(28, 24, 22, 0.45);
+}
+
+#app .ej-card-mood-orb {
+  width: 46px;
+  height: 46px;
+  background: var(--paper);
+  border: 1.5px solid transparent;
+  border-color: color-mix(in srgb, var(--mc, var(--green-ink)) 28%, transparent);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+}
+
+#app .ej-card-mood-face {
+  width: 34px;
+  height: 34px;
+}
+
+/* 记录卡上的脸也认同一个心情 —— 原组件把心情色写在卡片的行内变量里（六色固定），
+   所以这里按那个颜色认，而不是靠顺序。 */
+#app .ej-card-mood-orb[style*='#9cae8e'] .ej-card-mood-face { background-image: url('../assets/mood-calm.webp'); }
+#app .ej-card-mood-orb[style*='#e0a14c'] .ej-card-mood-face { background-image: url('../assets/mood-happy.webp'); }
+#app .ej-card-mood-orb[style*='#d9a441'] .ej-card-mood-face { background-image: url('../assets/mood-anxious.webp'); }
+#app .ej-card-mood-orb[style*='#c08aa6'] .ej-card-mood-face { background-image: url('../assets/mood-low.webp'); }
+#app .ej-card-mood-orb[style*='#c97a5b'] .ej-card-mood-face { background-image: url('../assets/mood-irritable.webp'); }
+#app .ej-card-mood-orb[style*='#b5a392'] .ej-card-mood-face { background-image: url('../assets/mood-other.webp'); }
+
+#app .ej-card-text {
+  font-family: var(--font-hand);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+#app .ej-card-feedback {
+  margin-top: 7px;
+  padding-left: 10px;
+  border-left: 2px solid var(--hairline);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--ink-muted);
+  font-style: normal;
+  opacity: 1;
+}
+
+#app .ej-card-meta {
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#app .ej-card-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+#app .ej-card-time {
+  margin-left: auto;
+  font-size: var(--fs-label);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 删除：一枚小的手绘圆钮（原版是鼠标悬停才出现的灰色圆） */
+#app .ej-card-delete {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--hairline);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+  background: var(--surface);
+  color: var(--ink-muted);
+}
+
+#app .ej-card-delete:hover {
+  background: var(--blush);
+  border-color: var(--ink-line);
+  color: #7d3a4a;
+}
+
+#app .ej-empty {
+  margin-top: 20px;
+}
+
+/* =====================================================================================
+   8 · 近 30 天分布
+   ===================================================================================== */
+
+#app .ej-trend-card {
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 2px solid var(--ink-line);
+  border-radius: 20px 14px 22px 13px / 14px 22px 13px 20px;
+}
+
+#app .ej-trend-list {
+  gap: 10px;
+}
+
+#app .ej-trend-row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 14px;
+}
+
+#app .ej-trend-name {
+  width: auto;
+  gap: 7px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--ink-body);
+}
+
+#app .ej-trend-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* 六行按顺序认贴纸（原组件就是按 moods 的顺序渲染的） */
+#app .ej-trend-row:nth-child(1) .ej-trend-icon { background-image: url('../assets/mood-calm.webp'); }
+#app .ej-trend-row:nth-child(2) .ej-trend-icon { background-image: url('../assets/mood-happy.webp'); }
+#app .ej-trend-row:nth-child(3) .ej-trend-icon { background-image: url('../assets/mood-anxious.webp'); }
+#app .ej-trend-row:nth-child(4) .ej-trend-icon { background-image: url('../assets/mood-low.webp'); }
+#app .ej-trend-row:nth-child(5) .ej-trend-icon { background-image: url('../assets/mood-irritable.webp'); }
+#app .ej-trend-row:nth-child(6) .ej-trend-icon { background-image: url('../assets/mood-other.webp'); }
+
+#app .ej-trend-bar-track {
+  height: 12px;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#app .ej-trend-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+#app .ej-trend-count {
+  width: auto;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#app .ej-trend-empty {
+  padding: 20px 0;
+  font-size: var(--fs-small);
+  color: var(--ink-muted);
+}
+
+/* =====================================================================================
+   9 · 今日一句（QuoteBlock 是原项目的组件，这里给它手绘世界的纸）
+   ===================================================================================== */
+
+#app .ej-quote {
+  margin-top: 34px;
+}
+
+#app .quote-block {
+  position: relative;
+  /* 上面留一段：原版这张便签离「近 30 天分布」有 2.5rem 的距离，这里给到 48px
+     （原来被下面那条 `margin: 0` 抹掉了，便签几乎贴在趋势卡上）。 */
+  margin: 48px 0 0;
+  padding: 26px 28px 24px;
+  background: var(--yellow-soft);
+  border-radius: 18px 12px 20px 11px / 12px 20px 11px 18px;
+  box-shadow: 0 16px 24px -18px rgba(28, 24, 22, 0.5);
+  rotate: 0.4deg;
+  text-align: center;
+}
+
+#app .quote-block::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 34px;
+  width: 20px;
+  height: 26px;
+  background: url('../assets/prop-pin-pink.webp') center / contain no-repeat;
+  translate: 0 -58%;
+  rotate: 6deg;
+  pointer-events: none;
+}
+
+#app .quote-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--yellow-ink);
+  text-transform: none;
+}
+
+#app .quote-text {
+  margin: 8px 0 0;
+  font-family: var(--font-hand);
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  font-weight: 700;
+  color: var(--ink);
+  font-style: normal;
+}
+
+/* =====================================================================================
+   10 · 窄屏 —— 原组件在 640/900 以下有它自己的收法，这里只跟着把纸边收窄
+   ===================================================================================== */
+
+@media (max-width: 1180px) {
+  #app .ej-page {
+    padding: 36px 32px 42px;
+  }
+
+  #app .ej-duo {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 900px) {
+  #app .ej-duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

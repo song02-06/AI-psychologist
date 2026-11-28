@@ -1,0 +1,67 @@
+<mxfile host="Electron">
+  <diagram name="第 1 页" id="H45OHKn0yIaJAU1yrN6p">
+    <mxGraphModel dx="550" dy="849" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="KsXszWxUmv92Y_SafR3P-17" edge="1" parent="1" source="KsXszWxUmv92Y_SafR3P-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#999999;" target="KsXszWxUmv92Y_SafR3P-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KsXszWxUmv92Y_SafR3P-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;fillColor=#A5DFE5;gradientColor=#FFFFFF;" value="用户输入" vertex="1">
+          <mxGeometry height="60" width="120" x="50" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="KsXszWxUmv92Y_SafR3P-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=#D5A3DC;gradientColor=#FFFFFF;" value="安全风险识别" vertex="1">
+          <mxGeometry height="60" width="120" x="210" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="KsXszWxUmv92Y_SafR3P-3" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.annotation_2;align=left;labelPosition=right;pointerEvents=1;rounded=1;strokeColor=#999999;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=default;roundedPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="125" width="90" x="330" y="257.5" as="geometry" />
+        </mxCell>
+        <mxCell id="KsXszWxUmv92Y_SafR3P-14" edge="1" parent="1" source="KsXszWxUmv92Y_SafR3P-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#999999;" target="KsXszWxUmv92Y_SafR3P-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KsXszWxUmv92Y_SafR3P-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=#F2D98E;gradientColor=#FFFFFF;" value="高风险&amp;nbsp;&lt;div&gt;安全支持&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="120" x="420" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="KsXszWxUmv92Y_SafR3P-16" edge="1" parent="1" source="KsXszWxUmv92Y_SafR3P-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;strokeColor=#999999;" target="KsXszWxUmv92Y_SafR3P-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KsXszWxUmv92Y_SafR3P-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=#75CCE8;gradientColor=#FFFFFF;" value="低风险&amp;nbsp;&lt;div&gt;进度判断&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="120" x="420" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="KsXszWxUmv92Y_SafR3P-15" edge="1" parent="1" source="KsXszWxUmv92Y_SafR3P-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#999999;" target="KsXszWxUmv92Y_SafR3P-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KsXszWxUmv92Y_SafR3P-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=#E48578;gradientColor=#FFFFFF;" value="中风险&amp;nbsp;&lt;div&gt;稳定状态&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="120" x="420" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="KsXszWxUmv92Y_SafR3P-9" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#999999;" target="KsXszWxUmv92Y_SafR3P-7" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="375.63" y="319.63" as="sourcePoint" />
+            <mxPoint x="450" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KsXszWxUmv92Y_SafR3P-11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=#F2D98E;gradientColor=#FFFFFF;" value="高风险回复&amp;nbsp;&lt;div&gt;危机干预&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="120" x="580" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="KsXszWxUmv92Y_SafR3P-12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=#E48578;gradientColor=#FFFFFF;" value="中风险回复&amp;nbsp;&lt;div&gt;持续关注&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="120" x="580" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="KsXszWxUmv92Y_SafR3P-13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=#75CCE8;gradientColor=#FFFFFF;" value="低风险回复&lt;br/&gt;教练应答" vertex="1">
+          <mxGeometry height="50" width="120" x="580" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="KsXszWxUmv92Y_SafR3P-18" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.annotation_2;align=left;labelPosition=right;pointerEvents=1;rounded=1;strokeColor=#999999;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=default;roundedPerimeter=1;direction=west;" value="" vertex="1">
+          <mxGeometry height="125" width="90" x="700" y="257.5" as="geometry" />
+        </mxCell>
+        <mxCell id="KsXszWxUmv92Y_SafR3P-19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#CCCCCC;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=#A5DFE5;gradientColor=#FFFFFF;" value="阶段完成&lt;div&gt;生成总结&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="790" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="KsXszWxUmv92Y_SafR3P-20" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#999999;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="700" y="319.5" as="sourcePoint" />
+            <mxPoint x="744.3700000000001" y="319.87" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

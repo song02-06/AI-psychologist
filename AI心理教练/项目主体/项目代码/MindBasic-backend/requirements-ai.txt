@@ -1,0 +1,22 @@
+# AI 实验室重型依赖（与 requirements.txt 配合安装）
+# torch / tensorflow / tf-keras 体积较大，请按平台单独安装（示例为 CPU 版）：
+#   pip install torch torchaudio tensorflow tf-keras
+funasr>=1.4.1
+opensmile>=2.6.0
+deepface>=0.0.99
+# OpenSMILE 特征处理（opensmile_service 读 features DataFrame）
+pandas>=2.0.0
+# 文本情感分析（text_emotion_service）依赖 transformers；
+# 该依赖此前缺失，按 README 安装会导致 mDeBERTa 服务无法启动
+transformers>=4.40.0
+# 文本情感 ONNX 推理：装了会优先走 ONNX Runtime（CPU 上实测比 torch 前向快约 8 倍，
+# 判定结果一致），未装则自动回退 transformers pipeline
+onnxruntime>=1.20.0
+# 首次把模型导出为 ONNX 时使用（导出一次后不再需要）
+onnx>=1.16.0
+opencv-python>=4.9.0
+imageio-ffmpeg>=0.6.0
+soundfile>=0.13.0
+edge-tts>=7.3.1
+# ↑ 不能降回 6.x / 7.2.x：微软已把鉴权令牌换成 Sec-MS-GEC v2（"2-" 前缀 + 16hex-64hex 两段），
+#   旧版本发 v1 令牌，WSS 握手会被拒 —— 前端表现为「[tts] 403, message='Invalid response status'」

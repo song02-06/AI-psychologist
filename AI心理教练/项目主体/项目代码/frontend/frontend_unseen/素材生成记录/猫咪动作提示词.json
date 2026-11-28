@@ -1,0 +1,35 @@
+{
+  "tool": "内置 image_gen",
+  "transparent_background": true,
+  "reference": "原图/companion-rest.png",
+  "assets": [
+    {
+      "name": "cat-restful",
+      "prompt": "Use case: stylized-concept. Reference image is the established 心澄 black kitten identity and rendering style. Create ONE standalone serene website editorial illustration with this same charcoal black kitten, muted pink inner ears, warm amber eyes, small burgundy collar and tiny brushed gold bell. Refined soft matte 3D fur and porcelain-like props, gentle diffused studio light, muted ivory and dusty rose palette, tranquil understated mood. Full subject entirely visible with about 10 percent margin, compact square composition, actual transparent background. No lettering, no watermark, no sticker border, no black ink outline, no floor or room, no UI. The kitten is curled up asleep with its nose resting on its fluffy tail, relaxed ears, a folded small ivory blanket under its body. Calm comfort and rest."
+    },
+    {
+      "name": "cat-reading",
+      "prompt": "Use case: stylized-concept. Reference image is the established 心澄 black kitten identity and rendering style. Create ONE standalone serene website editorial illustration with this same charcoal black kitten, muted pink inner ears, warm amber eyes, small burgundy collar and tiny brushed gold bell. Refined soft matte 3D fur and porcelain-like props, gentle diffused studio light, muted ivory and dusty rose palette, tranquil understated mood. Full subject entirely visible with about 10 percent margin, compact square composition, actual transparent background. No lettering, no watermark, no sticker border, no black ink outline, no floor or room, no UI. The kitten sits leaning over an open small ivory book, one paw gently holds the page, head tilted down reading with quiet curiosity. The book has blank pages."
+    },
+    {
+      "name": "cat-companions",
+      "prompt": "Use case: stylized-concept. Reference image is the established 心澄 black kitten identity and rendering style. Create ONE standalone serene website editorial illustration with this same charcoal black kitten, muted pink inner ears, warm amber eyes, small burgundy collar and tiny brushed gold bell. Refined soft matte 3D fur and porcelain-like props, gentle diffused studio light, muted ivory and dusty rose palette, tranquil understated mood. Full subject entirely visible with about 10 percent margin, compact square composition, actual transparent background. No lettering, no watermark, no sticker border, no black ink outline, no floor or room, no UI. Two kittens of the same character family sit side by side, one charcoal-black and the other softly lighter charcoal grey, their shoulders gently touching, relaxed eyes looking toward each other, tails curled. Quiet companionship, no hearts or speech bubbles."
+    },
+    {
+      "name": "cat-stretching",
+      "prompt": "Use case: stylized-concept. Reference image is the established 心澄 black kitten identity and rendering style. Create ONE standalone serene website editorial illustration with this same charcoal black kitten, muted pink inner ears, warm amber eyes, small burgundy collar and tiny brushed gold bell. Refined soft matte 3D fur and porcelain-like props, gentle diffused studio light, muted ivory and dusty rose palette, tranquil understated mood. Full subject entirely visible with about 10 percent margin, compact square composition, actual transparent background. No lettering, no watermark, no sticker border, no black ink outline, no floor or room, no UI. The kitten stretches gently after waking, front paws extended forward, back slightly arched, eyes closed peacefully, tail curved upward. Natural relaxed stretching, not fear, no dramatic motion marks."
+    },
+    {
+      "name": "cat-attentive",
+      "prompt": "Use case: stylized-concept. Reference image is the established 心澄 black kitten identity and rendering style. Create ONE standalone serene website editorial illustration with this same charcoal black kitten, muted pink inner ears, warm amber eyes, small burgundy collar and tiny brushed gold bell. Refined soft matte 3D fur and porcelain-like props, gentle diffused studio light, muted ivory and dusty rose palette, tranquil understated mood. Full subject entirely visible with about 10 percent margin, compact square composition, actual transparent background. No lettering, no watermark, no sticker border, no black ink outline, no floor or room, no UI. The kitten sits upright with front paws together, head slightly tilted, ears soft and attentive, kind open amber eyes, welcoming calm presence. No distress or sadness. Useful as a supportive article illustration."
+    },
+    {
+      "name": "cat-writing",
+      "prompt": "Use case: stylized-concept. Reference image is the established 心澄 black kitten identity and rendering style. Create ONE standalone serene website editorial illustration with this same charcoal black kitten, muted pink inner ears, warm amber eyes, small burgundy collar and tiny brushed gold bell. Refined soft matte 3D fur and porcelain-like props, gentle diffused studio light, muted ivory and dusty rose palette, tranquil understated mood. Full subject entirely visible with about 10 percent margin, compact square composition, actual transparent background. No lettering, no watermark, no sticker border, no black ink outline, no floor or room, no UI. The kitten sits beside a small open ivory notebook and gently holds one muted rose pencil with its front paws, looking down as if writing a diary. Notebook pages blank, no drawn letters."
+    },
+    {
+      "name": "cat-tea",
+      "prompt": "Use case: stylized-concept. Reference image is the established 心澄 black kitten identity and rendering style. Create ONE standalone serene website editorial illustration with this same charcoal black kitten, muted pink inner ears, warm amber eyes, small burgundy collar and tiny brushed gold bell. Refined soft matte 3D fur and porcelain-like props, gentle diffused studio light, muted ivory and dusty rose palette, tranquil understated mood. Full subject entirely visible with about 10 percent margin, compact square composition, actual transparent background. No lettering, no watermark, no sticker border, no black ink outline, no floor or room, no UI. The kitten sits comfortably cradling a small handleless ivory ceramic cup between both paws, eyes half closed with a tiny relaxed smile, tail wrapped around the body. A single extremely subtle wisp of steam."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# ============================================================
+# DSC_AI 依赖清单（Python 3.11 环境）
+# 实际联调已安装的版本见本文件底部注释。
+# ============================================================
+
+# ---- 核心编排框架（含 WebRTC 传输 + Silero VAD + 打断状态机 + OpenAI 兼容 LLM）----
+pipecat-ai[silero,webrtc,openai]>=1.16.0
+
+# ---- runner 必需（Pipecat WebRTC 测试客户端依赖 fastapi + uvicorn）----
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+
+# ---- 通用 ----
+python-dotenv>=1.0.0
+httpx>=0.27.0
+
+# ---- 本地 TTS 兜底（edge-tts，免费无 viseme）----
+edge-tts>=6.1.0
+
+# ---- 本地 ASR（ASR_PROVIDER=funasr，需单独安装，较重）----
+# 注意：先装 CPU 版 torch（避免拉几 GB 的 CUDA 版），再装 funasr：
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install "pipecat-ai[funasr]" -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+# ---- Azure（ASR/TTS 切 azure 时安装）----
+# pipecat-ai[azure]   # 或 azure-cognitiveservices-speech>=1.40.0
+
+# ---- 实测已装（2026-11-18, dsc-ai 环境 Python 3.11.18）----
+# pipecat-ai 1.16.0 / fastapi 0.163.2 / uvicorn 0.54.0
+# torch 2.15.0+cpu（CPU 版，未拉 CUDA）/ funasr 1.4.27
+# 附：silero 依赖 onnxruntime / webrtc 依赖 aiortc / openai 依赖已随主包装好

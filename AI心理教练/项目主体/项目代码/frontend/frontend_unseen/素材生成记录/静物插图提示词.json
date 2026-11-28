@@ -1,0 +1,22 @@
+{
+  "tool": "内置 image_gen",
+  "transparent_background": true,
+  "assets": [
+    {
+      "name": "still-tea",
+      "prompt": "Use case: stylized-concept. One standalone premium editorial illustration for 心澄, a serene Chinese emotional wellness website. Refined soft matte 3D porcelain and tactile fabric, quiet elegant mood, diffused studio lighting, warm ivory, muted dusty rose, soft sage and a very small champagne-gold accent. Full object group visible, compact centered square composition with 12 percent margin. Genuine transparent background, no room, no floor, no cast shadow outside the objects, no lettering, no UI, no cartoon ink outlines, no sticker border. No animals, no cats, no people. A small ivory ceramic teapot and two low round cups on a pale rose oval tray, one delicate slender branch beside them. A quiet conversation over tea. Sparse tasteful composition, no excessive accessories."
+    },
+    {
+      "name": "still-books",
+      "prompt": "Use case: stylized-concept. One standalone premium editorial illustration for 心澄, a serene Chinese emotional wellness website. Refined soft matte 3D porcelain and tactile fabric, quiet elegant mood, diffused studio lighting, warm ivory, muted dusty rose, soft sage and a very small champagne-gold accent. Full object group visible, compact centered square composition with 12 percent margin. Genuine transparent background, no room, no floor, no cast shadow outside the objects, no lettering, no UI, no cartoon ink outlines, no sticker border. No animals, no cats, no people. Two closed pale ivory and dusty rose books, one small open notebook resting against them with completely blank pages, a single elegant rose-colored pen. Calm learning and reflective writing."
+    },
+    {
+      "name": "still-plant",
+      "prompt": "Use case: stylized-concept. One standalone premium editorial illustration for 心澄, a serene Chinese emotional wellness website. Refined soft matte 3D porcelain and tactile fabric, quiet elegant mood, diffused studio lighting, warm ivory, muted dusty rose, soft sage and a very small champagne-gold accent. Full object group visible, compact centered square composition with 12 percent margin. Genuine transparent background, no room, no floor, no cast shadow outside the objects, no lettering, no UI, no cartoon ink outlines, no sticker border. No animals, no cats, no people. A graceful small sage-green olive sapling growing from a rounded matte ivory ceramic planter, a smooth pale rose pebble beside it. Soft natural leaves, a delicate organic silhouette, understated personal growth."
+    },
+    {
+      "name": "still-chairs",
+      "prompt": "Use case: stylized-concept. One standalone premium editorial illustration for 心澄, a serene Chinese emotional wellness website. Refined soft matte 3D porcelain and tactile fabric, quiet elegant mood, diffused studio lighting, warm ivory, muted dusty rose, soft sage and a very small champagne-gold accent. Full object group visible, compact centered square composition with 12 percent margin. Genuine transparent background, no room, no floor, no cast shadow outside the objects, no lettering, no UI, no cartoon ink outlines, no sticker border. No animals, no cats, no people. Two small upholstered lounge chairs facing slightly toward one another, one dusty rose and one warm ivory, separated by a tiny rounded table with one ceramic cup. Quiet supportive conversation, sculptural furniture, no background architecture."
+    }
+  ]
+}

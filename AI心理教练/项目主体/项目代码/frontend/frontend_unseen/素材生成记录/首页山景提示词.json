@@ -1,0 +1,24 @@
+{
+  "tool": "内置 image_gen",
+  "assets": [
+    {
+      "name": "mountains-desktop-hd",
+      "prompt": "Use case: stylized-concept. Create a new ultra high resolution serene mountain landscape background for Chinese emotional wellness website 心澄. Reference image 1 is only a visual style reference for the blush pink, mauve, warm ivory mountain atmosphere; remove ALL architecture, UI, logos, lettering and decorative symbols from the reference. Reference image 2 is the previous mountain scene for subject identity and atmosphere, but redraw with much finer detail and sharper ridge definition. A beautiful single graceful soft pink alpine mountain, lavender shadow slopes, ivory highlights, layers of quiet blush mist and softly rolling foothills. Fine continuous natural mountain ridges, clean smooth sky gradients with no grain, no noise, no pixelation, no jagged edges, no blurry low resolution texture. Refined softly rendered 3D landscape with subtle natural geological detail, not a sketch, not watercolor, not a cartoon. Gentle diffused early morning light, calm muted colors, generous uncluttered pale blush sky for real HTML text overlay. No people, no animals, no trees, no columns, no arches, no buildings, no moons, no stars, no text, no frames, no interface. Output a very large 3840 by 2160 pixel landscape composition, 16:9. Mountain peak at horizontal 52 percent and vertical 48 percent, foothills in lower third, top third is spacious clean sky. The mountain remains the primary visual subject."
+    },
+    {
+      "name": "mountains-mobile-hd",
+      "prompt": "Use case: stylized-concept. Create a new ultra high resolution serene mountain landscape background for Chinese emotional wellness website 心澄. Reference image 1 is only a visual style reference for the blush pink, mauve, warm ivory mountain atmosphere; remove ALL architecture, UI, logos, lettering and decorative symbols from the reference. Reference image 2 is the previous mountain scene for subject identity and atmosphere, but redraw with much finer detail and sharper ridge definition. A beautiful single graceful soft pink alpine mountain, lavender shadow slopes, ivory highlights, layers of quiet blush mist and softly rolling foothills. Fine continuous natural mountain ridges, clean smooth sky gradients with no grain, no noise, no pixelation, no jagged edges, no blurry low resolution texture. Refined softly rendered 3D landscape with subtle natural geological detail, not a sketch, not watercolor, not a cartoon. Gentle diffused early morning light, calm muted colors, generous uncluttered pale blush sky for real HTML text overlay. No people, no animals, no trees, no columns, no arches, no buildings, no moons, no stars, no text, no frames, no interface. Output a very large 1440 by 2560 pixel PORTRAIT composition, 9:16. Design this as a true vertical scene rather than a crop of a landscape. Mountain peak at horizontal 52 percent and vertical 48 percent, mountain fits fully across the width, quiet foothills in bottom quarter, generous clean pale pink sky in top 38 percent for text and navigation."
+    }
+  ],
+  "actual_outputs": {
+    "desktop": [
+      1672,
+      941
+    ],
+    "mobile": [
+      941,
+      1672
+    ]
+  },
+  "note": "提示词中请求的尺寸不代表实际输出。发布副本保留真实像素尺寸，使用无损 WebP，不以插值放大冒充新增细节。"
+}

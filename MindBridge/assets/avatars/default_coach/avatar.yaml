@@ -1,0 +1,42 @@
+# default_coach 形象清单（v2.5 第一个标准形象包）
+# 布局约定：assets/avatars/<avatar_id>/ 自包含目录（v2.5 §五.1）
+
+avatar_id: default_coach
+name: 默认教练（小雅）
+backend: wav2lip
+preview_image: states/listen/00.png
+# 数据目录（idle 帧/face 帧/坐标）：相对路径按本形象目录解析失败时，
+# 由 render-worker 的 data 目录（apps/render-worker/data）承载——本地开发
+# 该目录为指向旧 LiveTalking 数据目录的 junction，见 README.md。
+data_dir: wav2lip256_avatar1
+
+state_map:
+  idle:
+    # 待机 = 数据目录自带 idle 循环，无需额外素材
+    video: null
+    audio: null
+    audiotype: 0
+  listen:
+    video: states/listen
+    audio: states/listen.wav
+    audiotype: 2
+  nod:
+    video: states/nod
+    audio: states/nod.wav
+    audiotype: 3
+  smile:
+    video: states/smile
+    audio: states/smile.wav
+    audiotype: 4
+  serious:
+    video: states/serious
+    audio: states/serious.wav
+    audiotype: 5
+
+voice_profile:
+  engine: edge
+  voice_id: zh-CN-XiaoxiaoNeural
+  rate: "+0%"
+  # V3 声音复刻与人设绑定（占位，暂未启用）
+  ref_audio: null
+  persona_prompt: null

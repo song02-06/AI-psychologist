@@ -1,0 +1,22 @@
+[
+  {
+    "audiotype": 2,
+    "imgpath": "C:\\Users\\26329\\Desktop\\具体项目\\AI_psychologist\\LiveTalking\\data\\custom\\listen",
+    "audiopath": "C:\\Users\\26329\\Desktop\\具体项目\\AI_psychologist\\LiveTalking\\data\\custom\\listen.wav"
+  },
+  {
+    "audiotype": 3,
+    "imgpath": "C:\\Users\\26329\\Desktop\\具体项目\\AI_psychologist\\LiveTalking\\data\\custom\\nod",
+    "audiopath": "C:\\Users\\26329\\Desktop\\具体项目\\AI_psychologist\\LiveTalking\\data\\custom\\nod.wav"
+  },
+  {
+    "audiotype": 4,
+    "imgpath": "C:\\Users\\26329\\Desktop\\具体项目\\AI_psychologist\\LiveTalking\\data\\custom\\smile",
+    "audiopath": "C:\\Users\\26329\\Desktop\\具体项目\\AI_psychologist\\LiveTalking\\data\\custom\\smile.wav"
+  },
+  {
+    "audiotype": 5,
+    "imgpath": "C:\\Users\\26329\\Desktop\\具体项目\\AI_psychologist\\LiveTalking\\data\\custom\\serious",
+    "audiopath": "C:\\Users\\26329\\Desktop\\具体项目\\AI_psychologist\\LiveTalking\\data\\custom\\serious.wav"
+  }
+]

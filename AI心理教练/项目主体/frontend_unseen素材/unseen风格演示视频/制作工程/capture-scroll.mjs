@@ -1,0 +1,15 @@
+import { createRequire } from 'node:module';
+import {fileURLToPath} from 'node:url';
+const {chromium}=createRequire(new URL('../../frontend_unseen/package.json',import.meta.url))('playwright');
+import {resolve} from 'node:path';
+const root=fileURLToPath(new URL('.',import.meta.url));
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const ctx=await browser.newContext({viewport:{width:1530,height:800},recordVideo:{dir:root+'/滚动录像',size:{width:1530,height:800}}});
+const page=await ctx.newPage();
+await page.goto('http://127.0.0.1:5192/my-growth.html');
+await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(1200);
+console.log(await page.evaluate(()=>({height:document.documentElement.scrollHeight,viewport:innerHeight})));
+await page.screenshot({path:root+'/网页原图/growth-current.png',fullPage:true});
+await page.waitForTimeout(2000);
+await page.evaluate(async()=>{const max=document.documentElement.scrollHeight-innerHeight;await new Promise(done=>{const st=performance.now();function tick(t){const p=Math.min(1,(t-st)/9500);const ease=p*p*(3-2*p);scrollTo(0,max*ease);if(p<1)requestAnimationFrame(tick);else done();}requestAnimationFrame(tick);});});
+await page.waitForTimeout(3500);const video=page.video();await ctx.close();await video.saveAs(root+'/滚动录像/我的成长滚动.webm');await browser.close();

@@ -1,0 +1,15 @@
+# the toolchain is borrowed from the sibling hand-drawn surface rather than re-installed
+node_modules/
+
+# downloaded font chunks and intermediate subsets (rebuild with tools/build_font.py)
+demo/.cache/
+
+# python build artifacts
+__pycache__/
+
+# 由共享前端 public/companion 在构建时补齐
+demo/assets/characters/
+
+# 本地旧目录联接和旧出图不上传
+demo/companion
+演示图/_字体修复前/

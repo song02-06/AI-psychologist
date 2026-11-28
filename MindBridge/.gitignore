@@ -1,0 +1,30 @@
+# MindBridge Monorepo（v2.5 独立化）
+
+# ── 渲染权重与数据（体积大，走 junction / 下载脚本，不入库）──────────
+apps/render-worker/models/
+apps/render-worker/data/
+apps/render-worker/wav2lip/
+assets/models/*
+!assets/models/.gitkeep
+!assets/models/README.md
+
+# ── Python ──────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# ── 前端 ────────────────────────────────────────────────────────────
+apps/web/node_modules/
+apps/web/dist/
+
+# ── 运行时产物 ──────────────────────────────────────────────────────
+*.log
+data/record/
+.run/
+pytest-of-*/
+
+# ── 敏感配置（.env 含 API Key；示例文件 .env.example 可入库）────────
+.env

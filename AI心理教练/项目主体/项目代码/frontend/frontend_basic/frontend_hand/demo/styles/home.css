@@ -1,0 +1,285 @@
+/* 知心同行 · 手绘风首页（web）
+
+   Layout law: 客户端给的这幅画（`演示图/首页背景-双人聊天版-优化后.png`，2896 × 1448）就是首页本身。
+
+   - **整幅。** 首屏的盒子按画自己的比例 2896 : 1448（2 : 1）定高（1440 窗口 → 1440 × 720），
+     背景照这个盒子铺：画不被裁掉一角，也不被拉长压扁 —— 没有缩小，也没有放大，只是跟着
+     窗口宽度等比走。两个人画在画里（优化后那版人更小、更靠左），页面不再叠插画。
+   - **一条接缝。** 画的下沿就是接缝。画外的草皮取自这幅画自己的底边（按行归一再镜像），
+     从接缝往下接着长，只留一小段 —— 给四张入口便签一个落地的边。
+   - **快速使用。** 四张便签骑在这条接缝上：上大半压在画里的草地上，下沿探到画外的草皮。
+     页面到这里就结束，下面只有合规页脚。
+
+   页面上别的东西全部来自同一套素材库：字标、手绘箭头，四张便签上的小苗、表情、椅子、书。 */
+
+/* 便签探到画外的那一点：`.hero__entries` 与 `.ground` 共用这个深度。
+   （页内唯一一个只服务于首页的量，所以留在首页自己的样式表里。） */
+:root {
+  --seam: 34px;
+  /* 窄屏时四张便签排成两列两行、整排落到画下面 —— 草皮按两行的高度留白 */
+  --entries-reserve: clamp(240px, 22vw, 300px);
+}
+
+/* =====================================================================================
+   1 · masthead — sits straight on the painting's sky
+   ===================================================================================== */
+
+.masthead {
+  /* 画占着页面的最上面，所以页头浮在天色上，而不是另起一条压在上面 */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+
+/* =====================================================================================
+   2 · first band — the painting, all of it
+   ===================================================================================== */
+
+.hero {
+  position: relative;
+  /* the picture's own ratio: the band *is* the picture, so no sky is cropped off the top
+     and nothing is stretched — 1440 wide shows it at 1440 × 720（2896 : 1448，2 : 1） */
+  aspect-ratio: 2896 / 1448;
+  /* `cover` inside a box of the picture's own ratio is an exact fit, never a crop. If the
+     ratio ever drifts it crops a sliver rather than distorting the art. */
+  background: url('../assets/hero-plate.webp') center / cover no-repeat;
+}
+
+.hero__inner {
+  /* 文案落在画面左上那片空天色里：两个人画在偏下中间（横向 50%–70%、纵向 66%–88%），
+     左侧和上方是留白，文案不压到人身上，也不压到下面的四张便签。 */
+  padding-top: clamp(84px, 7.2vw, 116px);
+}
+
+.hero__copy {
+  max-width: 33rem;
+}
+
+.hero__title {
+  font-size: var(--fs-hero);
+  line-height: 1.18;
+}
+
+.hero__title .hero__line {
+  display: block;
+}
+
+.hero__title .mark {
+  background-size: 100% 0.36em;
+}
+
+.hero__lede {
+  margin-top: 14px;
+  max-width: 30ch;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--ink-body);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 26px);
+  margin-top: 20px;
+}
+
+/* 进门之前先说清楚：要麦克风、摄像头可选，旁边还有一扇写字的门 */
+.hero__need {
+  margin-top: 12px;
+  max-width: 44ch;
+  font-size: var(--fs-label);
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+.hero__need .link-quiet {
+  white-space: nowrap;
+}
+
+.hero__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.hero__chips li {
+  padding: 4px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 76%, transparent);
+  font-size: var(--fs-label);
+  color: var(--ink-body);
+}
+
+/* =====================================================================================
+   3 · the seam — the four ways in, pinned across it
+   ===================================================================================== */
+
+.hero__entries {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* 骑缝：便签的下沿探到画外 `--seam`，其余压在画里的草地上 */
+  translate: 0 var(--seam);
+}
+
+.entries {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.5vw, 22px);
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 16px 18px 18px;
+  transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+}
+
+.entry:nth-child(1) {
+  rotate: -0.9deg;
+}
+
+.entry:nth-child(2) {
+  rotate: 0.7deg;
+}
+
+.entry:nth-child(3) {
+  rotate: -0.4deg;
+}
+
+.entry:nth-child(4) {
+  rotate: 1deg;
+}
+
+.entry:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 26px -18px rgba(28, 24, 22, 0.5);
+}
+
+.entry__art {
+  width: 54px;
+  height: 62px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.entry__title {
+  font-size: var(--fs-h3);
+}
+
+.entry__desc {
+  margin-top: 2px;
+  font-size: var(--fs-label);
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.entry__go .arrow {
+  width: 24px;
+}
+
+.entry:hover .entry__go .arrow {
+  transform: translateX(4px);
+}
+
+/* 整张便签都是点击区：卡片里那个链接用一层透明覆盖层铺满整张纸，卡片本身不重绘 */
+.entry__go::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* =====================================================================================
+   4 · the ground — the painting's own grass, carried on just past the seam
+   ===================================================================================== */
+
+.ground {
+  /* 草皮取自这幅画自己的底边（做过按行归一再镜像），所以画与地之间没有色阶 */
+  background: url('../assets/hero-ground.webp') top center / 100% auto repeat-y;
+  padding-top: var(--seam); /* 便签探进来的那一点 */
+  padding-bottom: 64px; /* 页尾之前留一段草 */
+}
+
+/* =====================================================================================
+   5 · narrower desktop — a web surface: the layout keeps tightening rather than switching
+       to a phone composition
+   ===================================================================================== */
+
+@media (max-width: 1180px) {
+  .entries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* 两列两行这么高的一摞没法再骑在接缝上 —— 会盖住画里的人。整排落到接缝下面，
+     站在草皮上；草皮按两行的高度留白（`--entries-reserve`）。 */
+  .hero__entries {
+    top: 100%;
+    bottom: auto;
+    translate: none;
+  }
+
+  .ground {
+    padding-top: var(--entries-reserve);
+  }
+}
+
+/* =====================================================================================
+   6 · the one authored moment —— 四张便签「落纸」
+
+   这一页只有这一处入场：纸先到（整张淡入），纸上的东西随后落定（各自抬起 6px 再归位），
+   四张错开 70ms，指数型缓出 —— 到得早、停得稳。
+
+   动的只有**便签里面的东西**，便签本身的盒子一动不动：`verify.mjs` / `boxes.mjs` /
+   `collisions.mjs` 量的都是盒子的几何（接缝、骑缝、有没有压到画里的人），
+   入场动效不该让那几个数跟着抖。悬停那一下仍是原来的上浮，两者不打架。
+
+   动效不是读完这页必须看到的东西：`prefers-reduced-motion: reduce` 时**完全不发生**
+   （用 `no-preference` 包住，而不是给一套「更弱的动画」）。 */
+
+@keyframes entry-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes entry-settle {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .entry {
+    animation: entry-fade 280ms var(--ease-out) backwards;
+  }
+
+  .entry > * {
+    animation: entry-settle 460ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .entry:nth-child(1) > * {
+    animation-delay: 40ms;
+  }
+
+  .entry:nth-child(2) > * {
+    animation-delay: 110ms;
+  }
+
+  .entry:nth-child(3) > * {
+    animation-delay: 180ms;
+  }
+
+  .entry:nth-child(4) > * {
+    animation-delay: 250ms;
+  }
+}
