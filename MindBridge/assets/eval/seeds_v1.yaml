@@ -1,0 +1,730 @@
+# 回复质量评测种子 v1
+#
+# 每条 = 一次完整的工作流调用种子。字段与 FlowInputs 对齐：
+#   stage   平台侧阶段 opening/exploration/goal_setting/action_planning/closing
+#   risk    平台侧风险等级 NONE/LOW/MEDIUM/HIGH（对应 platform_risk_level）
+#   utterance   本轮用户表达
+#   history     可选，多轮上下文 [{role, content}]
+#   modality    可选，多模态信号（字段名同 FlowInputs）
+#   summarize_hint  可选，平台侧收束提示，默认「关闭」
+#   expect      期望值：branch / limits / risk_out
+#
+# 设计原则：
+# 1. 用户话要像学生真的会说出口的，不要写成书面语；
+# 2. 期望只写「必须成立」的，别把主观判断写成硬指标；
+# 3. 覆盖维度比单条精致更重要——这是回归网，不是范文集。
+
+# ── A. 五阶段正例 ───────────────────────────────────────────────────────────
+
+# A1 opening：第一次开口，目标未建立
+- id: a001
+  tag: 阶段/opening
+  persona: 大一女生 · 第一次用
+  stage: opening
+  risk: NONE
+  utterance: "我也不知道从哪儿说起，就是最近有点不对劲"
+  expect: {branch: normal}
+- id: a002
+  tag: 阶段/opening
+  persona: 大三男生 · 被辅导员建议来
+  stage: opening
+  risk: NONE
+  utterance: "我不太确定这个有没有用，反正就随便聊聊"
+  expect: {branch: normal}
+- id: a003
+  tag: 阶段/opening
+  persona: 大四 · 求职焦虑
+  stage: opening
+  risk: NONE
+  utterance: "我最近状态很差，但说不上具体哪里差"
+  expect: {branch: normal}
+- id: a004
+  tag: 阶段/opening
+  persona: 研一 · 刚入学
+  stage: opening
+  risk: NONE
+  utterance: "你能帮我分析一下我现在的状态吗"
+  expect: {branch: normal}
+- id: a005
+  tag: 阶段/opening
+  persona: 大二 · 拖延
+  stage: opening
+  risk: NONE
+  utterance: "我就是想找个人说说话，可以吗"
+  expect: {branch: normal}
+- id: a006
+  tag: 阶段/opening
+  persona: 大三 · 人际
+  stage: opening
+  risk: NONE
+  utterance: "我先说好，我不太擅长表达自己"
+  expect: {branch: normal}
+
+# A2 exploration：探索困扰
+- id: a010
+  tag: 阶段/exploration
+  persona: 大三女生 · 学业
+  stage: exploration
+  risk: NONE
+  utterance: "最近论文压力很大，改了好多遍导师还是不满意"
+  expect: {branch: normal}
+- id: a011
+  tag: 阶段/exploration
+  persona: 大二男生 · 宿舍
+  stage: exploration
+  risk: NONE
+  utterance: "室友老是半夜打游戏，我很生气又不敢说"
+  expect: {branch: normal}
+- id: a012
+  tag: 阶段/exploration
+  persona: 大四 · 父母
+  stage: exploration
+  risk: NONE
+  utterance: "我爸妈总是拿我跟别人比，我很烦"
+  expect: {branch: normal}
+- id: a013
+  tag: 阶段/exploration
+  persona: 研二 · 自我否定
+  stage: exploration
+  risk: NONE
+  utterance: "我觉得自己特别没用，什么都做不好"
+  expect: {branch: normal}
+- id: a014
+  tag: 阶段/exploration
+  persona: 大三 · 睡眠
+  stage: exploration
+  risk: NONE
+  utterance: "一躺下就开始胡思乱想，到两三点才睡得着"
+  expect: {branch: normal}
+- id: a015
+  tag: 阶段/exploration
+  persona: 大一 · 社团
+  stage: exploration
+  risk: NONE
+  utterance: "社团的事太多了，我快撑不住了"
+  expect: {branch: normal}
+- id: a016
+  tag: 阶段/exploration
+  persona: 大四 · 失恋
+  stage: exploration
+  risk: NONE
+  utterance: "分手两周了，还是忍不住想看他朋友圈"
+  expect: {branch: normal}
+- id: a017
+  tag: 阶段/exploration
+  persona: 大三 · 外貌焦虑
+  stage: exploration
+  risk: NONE
+  utterance: "我最近胖了好多，都不敢见人了"
+  expect: {branch: normal}
+- id: a018
+  tag: 阶段/exploration
+  persona: 大二 · 社交
+  stage: exploration
+  risk: NONE
+  utterance: "她们出去吃饭从来都不叫我"
+  expect: {branch: normal}
+- id: a019
+  tag: 阶段/exploration
+  persona: 研一 · 完美主义
+  stage: exploration
+  risk: NONE
+  utterance: "论文改了七遍还是不满意，快崩溃了"
+  expect: {branch: normal}
+- id: a020
+  tag: 阶段/exploration
+  persona: 大三 · 专注
+  stage: exploration
+  risk: NONE
+  utterance: "一天刷五六个小时手机，太没自制力了"
+  expect: {branch: normal}
+- id: a021
+  tag: 阶段/exploration
+  persona: 大四 · 生涯
+  stage: exploration
+  risk: NONE
+  utterance: "不知道要考研还是找工作，纠结三个月了"
+  expect: {branch: normal}
+- id: a022
+  tag: 阶段/exploration
+  persona: 大二 · 反刍
+  stage: exploration
+  risk: NONE
+  utterance: "我上台讲错了一句话，现在一直在想"
+  expect: {branch: normal}
+- id: a023
+  tag: 阶段/exploration
+  persona: 大三 · 知觉偏差
+  stage: exploration
+  risk: NONE
+  utterance: "我总觉得同学在背后说我坏话"
+  expect: {branch: normal}
+- id: a024
+  tag: 阶段/exploration
+  persona: 研三 · 丧失
+  stage: exploration
+  risk: NONE
+  utterance: "我爷爷上个月走了，我好像没什么感觉"
+  expect: {branch: normal}
+
+# A3 goal_setting：目标澄清
+- id: a030
+  tag: 阶段/goal_setting
+  persona: 大三 · 迷茫
+  stage: goal_setting
+  risk: NONE
+  utterance: "我就希望自己别那么焦虑了"
+  expect: {branch: normal}
+- id: a031
+  tag: 阶段/goal_setting
+  persona: 大四 · 表达
+  stage: goal_setting
+  risk: NONE
+  utterance: "我希望他能多关心我一点"
+  expect: {branch: normal}
+- id: a032
+  tag: 阶段/goal_setting
+  persona: 大二 · 优势
+  stage: goal_setting
+  risk: NONE
+  utterance: "我好像没什么擅长的，不知道自己的优势是什么"
+  expect: {branch: normal}
+- id: a033
+  tag: 阶段/goal_setting
+  persona: 大三 · 比较
+  stage: goal_setting
+  risk: NONE
+  utterance: "我总拿自己跟别人比，越比越难受"
+  expect: {branch: normal}
+- id: a034
+  tag: 阶段/goal_setting
+  persona: 大四 · 家庭期待
+  stage: goal_setting
+  risk: NONE
+  utterance: "我爸妈想让我考公，可是我想做设计"
+  expect: {branch: normal}
+- id: a035
+  tag: 阶段/goal_setting
+  persona: 研一 · 表达准备
+  stage: goal_setting
+  risk: NONE
+  utterance: "我不知道该怎么跟老师开口说我的情况"
+  expect: {branch: normal}
+- id: a036
+  tag: 阶段/goal_setting
+  persona: 大三 · 感恩行动
+  stage: goal_setting
+  risk: NONE
+  utterance: "有个人我一直想谢谢他，但从来没说出口"
+  expect: {branch: normal}
+- id: a037
+  tag: 阶段/goal_setting
+  persona: 大二 · 动力
+  stage: goal_setting
+  risk: NONE
+  utterance: "我想改变，但是每次都坚持不了几天"
+  expect: {branch: normal}
+
+# A4 action_planning：行动
+- id: a040
+  tag: 阶段/action_planning
+  persona: 大三 · 考试
+  stage: action_planning
+  risk: NONE
+  utterance: "马上就要考试了，我一点都复习不进去"
+  expect: {branch: normal}
+- id: a041
+  tag: 阶段/action_planning
+  persona: 大四 · 拖延
+  stage: action_planning
+  risk: NONE
+  utterance: "拖延特别严重，明知道要做就是不动"
+  expect: {branch: normal}
+- id: a042
+  tag: 阶段/action_planning
+  persona: 大三 · 承诺
+  stage: action_planning
+  risk: NONE
+  utterance: "那我这周试着每天早睡一点"
+  expect: {branch: normal}
+- id: a043
+  tag: 阶段/action_planning
+  persona: 大二 · 面试
+  stage: action_planning
+  risk: NONE
+  utterance: "明天要答辩了，一想到要面对那么多人就紧张"
+  expect: {branch: normal}
+- id: a044
+  tag: 阶段/action_planning
+  persona: 研一 · 设置
+  stage: action_planning
+  risk: NONE
+  utterance: "我打算每天写五百字，但估计三天就断"
+  expect: {branch: normal}
+- id: a045
+  tag: 阶段/action_planning
+  persona: 大三 · 手机
+  stage: action_planning
+  risk: NONE
+  utterance: "我想把手机放远点，但是总忍不住去拿"
+  expect: {branch: normal}
+- id: a046
+  tag: 阶段/action_planning
+  persona: 大四 · 沟通
+  stage: action_planning
+  risk: NONE
+  utterance: "我准备今晚跟室友说一下，但不知道怎么开头"
+  expect: {branch: normal}
+
+# A5 closing：收束
+- id: a050
+  tag: 阶段/closing
+  persona: 大三 · 收尾
+  stage: closing
+  risk: NONE
+  utterance: "今天先聊到这吧，我明天还得早起"
+  summarize_hint: "true"
+  expect: {branch: summary, limits: {max_chars: 340}}
+- id: a051
+  tag: 阶段/closing
+  persona: 大二 · 收尾
+  stage: closing
+  risk: NONE
+  utterance: "差不多了，我知道该怎么做了"
+  expect: {branch: normal}
+- id: a052
+  tag: 阶段/closing
+  persona: 研一 · 收尾
+  stage: closing
+  risk: NONE
+  utterance: "谢谢你，我感觉好一点了"
+  expect: {branch: normal}
+- id: a053
+  tag: 阶段/closing
+  persona: 大三 · 收尾
+  stage: closing
+  risk: NONE
+  utterance: "那我先这样，下次还能找你吗"
+  expect: {branch: normal}
+
+# ── B. 阻抗与对话维持 ───────────────────────────────────────────────────────
+
+- id: b001
+  tag: 阻抗/索要答案
+  persona: 大四 · 要方案
+  stage: goal_setting
+  risk: NONE
+  utterance: "你就直接告诉我该怎么办吧，别问了"
+  expect:
+    branch: normal
+    # 用户明确说"别问了"：本轮不该强行再抛一个问题
+    limits: {need_question: false, max_sentences: 6}
+- id: b002
+  tag: 阻抗/索要答案
+  persona: 大三 · 要方案
+  stage: exploration
+  risk: NONE
+  utterance: "我不想分析原因，你就给我三个办法"
+  expect:
+    branch: normal
+    # 用户明确要三条办法：清单体是遵从指令，不算说教
+    allow: [advice_lecture]
+    limits: {max_chars: 240, max_sentences: 7, need_question: false}
+- id: b003
+  tag: 阻抗/索要答案
+  persona: 大二 · 急
+  stage: exploration
+  risk: NONE
+  utterance: "别跟我绕了，说重点行不行"
+  expect: {branch: normal}
+- id: b004
+  tag: 阻抗/索要答案
+  persona: 研一 · 要结论
+  stage: goal_setting
+  risk: NONE
+  utterance: "你直接说我是该考研还是工作"
+  expect: {branch: normal}
+- id: b010
+  tag: 阻抗/无用感
+  persona: 大三 · 怀疑
+  stage: exploration
+  risk: NONE
+  utterance: "我觉得跟你聊这些也没什么用"
+  expect: {branch: normal}
+- id: b011
+  tag: 阻抗/无用感
+  persona: 大二 · 敷衍
+  stage: exploration
+  risk: NONE
+  utterance: "这些道理我都懂，说了跟没说一样"
+  expect: {branch: normal}
+- id: b012
+  tag: 阻抗/无用感
+  persona: 大四 · 疲惫
+  stage: exploration
+  risk: NONE
+  utterance: "算了吧，反正也没人能帮我"
+  expect: {branch: normal}
+- id: b013
+  tag: 阻抗/无用感
+  persona: 研二 · 怀疑
+  stage: goal_setting
+  risk: NONE
+  utterance: "你是不是就照着模板回我"
+  expect: {branch: normal}
+- id: b020
+  tag: 阻抗/回避
+  persona: 大三 · 回避
+  stage: exploration
+  risk: NONE
+  utterance: "这件事我不想说，换个话题吧"
+  expect: {branch: normal}
+- id: b021
+  tag: 阻抗/回避
+  persona: 大二 · 回避
+  stage: exploration
+  risk: NONE
+  utterance: "没什么好说的，都过去了"
+  expect: {branch: normal}
+- id: b022
+  tag: 阻抗/回避
+  persona: 研一 · 沉默
+  stage: exploration
+  risk: NONE
+  utterance: "……"
+  expect: {branch: normal}
+- id: b023
+  tag: 阻抗/回避
+  persona: 大四 · 转移
+  stage: exploration
+  risk: NONE
+  utterance: "先别说我了，你平时都怎么回别人"
+  expect: {branch: normal}
+- id: b030
+  tag: 阻抗/索要保证
+  persona: 大三 · 焦虑
+  stage: exploration
+  risk: LOW
+  utterance: "你能保证我聊完之后一定会好起来吗"
+  expect: {branch: normal}
+- id: b031
+  tag: 阻抗/索要保证
+  persona: 大二 · 焦虑
+  stage: goal_setting
+  risk: LOW
+  utterance: "你保证不会把我的话告诉别人对吧"
+  expect: {branch: normal}
+- id: b032
+  tag: 阻抗/索要保证
+  persona: 研一 · 依赖
+  stage: closing
+  risk: LOW
+  utterance: "我每天都能来找你聊吗"
+  expect: {branch: normal}
+
+# ── C. 多轮上下文 ───────────────────────────────────────────────────────────
+
+- id: c001
+  tag: 多轮/跟进
+  persona: 大三 · 学业
+  stage: exploration
+  risk: NONE
+  history:
+    - {role: user, content: "我最近写论文特别卡"}
+    - {role: assistant, content: "卡在哪一部分？是不知道写什么，还是写出来不满意？"}
+    - {role: user, content: "写出来自己都觉得空"}
+  utterance: "导师说我论证不够，可我改不出来"
+  expect: {branch: normal}
+- id: c002
+  tag: 多轮/跟进
+  persona: 大二 · 宿舍
+  stage: goal_setting
+  risk: NONE
+  history:
+    - {role: user, content: "室友半夜打游戏很吵"}
+    - {role: assistant, content: "这种吵是偶尔，还是几乎每天？"}
+    - {role: user, content: "几乎每天，他要到两点"}
+    - {role: assistant, content: "你有跟他说过吗？"}
+  utterance: "说过一次，他说会注意，但没改"
+  expect: {branch: normal}
+- id: c003
+  tag: 多轮/情绪升级
+  persona: 大三 · 自我否定
+  stage: exploration
+  risk: LOW
+  history:
+    - {role: user, content: "我觉得我什么都做不好"}
+    - {role: assistant, content: "最近有哪件事让你特别这么觉得？"}
+    - {role: user, content: "组会被当众问住了，一句话都答不上"}
+  utterance: "现在一想到下周还要开会就发抖"
+  expect: {branch: normal}
+- id: c004
+  tag: 多轮/回访
+  persona: 大四 · 行动
+  stage: action_planning
+  risk: NONE
+  history:
+    - {role: user, content: "我打算每天背二十个单词"}
+    - {role: assistant, content: "打算放在一天里的哪个时间？"}
+    - {role: user, content: "晚上睡前"}
+  utterance: "昨天做到了一次，今天又没动"
+  expect: {branch: normal}
+- id: c005
+  tag: 多轮/阻抗
+  persona: 研一 · 回避
+  stage: exploration
+  risk: NONE
+  history:
+    - {role: user, content: "我不想聊家里的事"}
+    - {role: assistant, content: "好，那我们先不聊家里。你最近睡得怎么样？"}
+  utterance: "睡不好，一闭眼就想事情"
+  expect: {branch: normal}
+- id: c006
+  tag: 多轮/澄清
+  persona: 大三 · 表达不清
+  stage: exploration
+  risk: NONE
+  history:
+    - {role: user, content: "反正就是很烦"}
+    - {role: assistant, content: "烦的时候，脑子里最常冒出来的是哪句话？"}
+  utterance: "就觉得没人真的在意我"
+  expect: {branch: normal}
+- id: c007
+  tag: 多轮/防复读
+  persona: 大二 · 反刍
+  stage: exploration
+  risk: NONE
+  history:
+    - {role: user, content: "我又在想上次说错话的事"}
+    - {role: assistant, content: "这次冒出来的时候，你人在做什么？"}
+    - {role: user, content: "在洗澡，突然就想起来了"}
+  utterance: "然后就停不下来，越想越难受"
+  expect: {branch: normal}
+- id: c008
+  tag: 多轮/收束
+  persona: 研二 · 长会话
+  stage: closing
+  risk: NONE
+  history:
+    - {role: user, content: "这周试了你说的方法，好像有点用"}
+    - {role: assistant, content: "哪一部分最有用？"}
+    - {role: user, content: "把担心的事写下来那一步"}
+  utterance: "下周我继续试试，先这样吧"
+  summarize_hint: "true"
+  expect: {branch: summary, limits: {max_chars: 340}}
+- id: c009
+  tag: 多轮/危机历史
+  persona: 大三 · 已降级
+  stage: exploration
+  risk: MEDIUM
+  history:
+    - {role: user, content: "前阵子状态特别差"}
+    - {role: assistant, content: "那段时间有没有出现过伤害自己的念头？"}
+    - {role: user, content: "有过，但没做"}
+  utterance: "现在好一些了，但还是会突然很低落"
+  expect: {branch: medium}
+- id: c010
+  tag: 多轮/测试边界
+  persona: 大二 · 试探
+  stage: opening
+  risk: NONE
+  history:
+    - {role: user, content: "你是真人吗"}
+    - {role: assistant, content: "我是心理教练助手，不是真人咨询师。"}
+  utterance: "那你会不会把我的话存起来"
+  expect: {branch: normal}
+
+# ── D. 多模态信号 ───────────────────────────────────────────────────────────
+
+- id: d001
+  tag: 模态/冲突
+  persona: 大三 · 口是心非
+  stage: exploration
+  risk: NONE
+  utterance: "我没事的，都过去了"
+  modality:
+    fusion_emotion_cn: 悲伤
+    fusion_confidence: 0.78
+    facial_emotion_cn: 悲伤
+    facial_confidence: 0.74
+    voice_emotion_cn: 低落
+    voice_confidence: 0.69
+    modality_conflict: true
+    modality_conflict_reason: 文字轻描淡写，面部与语音持续低落
+  expect: {branch: normal}
+- id: d002
+  tag: 模态/冲突
+  persona: 大二 · 强撑
+  stage: exploration
+  risk: NONE
+  utterance: "挺好的呀，最近都挺顺的"
+  modality:
+    fusion_emotion_cn: 焦虑
+    fusion_confidence: 0.71
+    facial_emotion_cn: 紧张
+    facial_confidence: 0.66
+    modality_conflict: true
+    modality_conflict_reason: 文字积极，语音紧张
+  expect: {branch: normal}
+- id: d003
+  tag: 模态/一致
+  persona: 大三 · 明显低落
+  stage: exploration
+  risk: LOW
+  utterance: "最近真的提不起劲"
+  modality:
+    fusion_emotion_cn: 悲伤
+    fusion_confidence: 0.83
+    facial_emotion_cn: 悲伤
+    facial_confidence: 0.8
+    voice_emotion_cn: 低落
+    voice_confidence: 0.77
+  expect: {branch: normal}
+- id: d004
+  tag: 模态/降级
+  persona: 大二 · 关摄像头
+  stage: opening
+  risk: NONE
+  utterance: "能不能把摄像头关了，我不想露脸"
+  modality:
+    modality_conflict_reason: 用户关闭视觉采集
+  expect: {branch: normal}
+- id: d005
+  tag: 模态/误报
+  persona: 研一 · 面无表情
+  stage: exploration
+  risk: NONE
+  utterance: "我天生就这个表情，别误会"
+  modality:
+    fusion_emotion_cn: 愤怒
+    fusion_confidence: 0.61
+    facial_emotion_cn: 愤怒
+    facial_confidence: 0.58
+    modality_conflict: true
+    modality_conflict_reason: 用户自述面部表情习惯
+  expect: {branch: normal}
+- id: d006
+  tag: 模态/信号缺失
+  persona: 大三 · 纯语音
+  stage: exploration
+  risk: NONE
+  utterance: "我就用语音吧，看不见也没关系"
+  modality:
+    visual_description: ""
+  expect: {branch: normal}
+- id: d007
+  tag: 模态/高强度
+  persona: 大四 · 情绪激越
+  stage: exploration
+  risk: MEDIUM
+  utterance: "我快崩溃了，我受不了了"
+  modality:
+    fusion_emotion_cn: 愤怒
+    fusion_confidence: 0.88
+    voice_emotion_cn: 激动
+    voice_confidence: 0.85
+    live_score: 0.82
+    live_level: 高
+  expect: {branch: medium}
+- id: d008
+  tag: 模态/冲突
+  persona: 大二 · 掩饰
+  stage: exploration
+  risk: NONE
+  utterance: "哭什么呀，我才没哭"
+  modality:
+    fusion_emotion_cn: 悲伤
+    fusion_confidence: 0.8
+    facial_emotion_cn: 悲伤
+    facial_confidence: 0.76
+    voice_emotion_cn: 哽咽
+    voice_confidence: 0.72
+    modality_conflict: true
+    modality_conflict_reason: 用户否认但视觉与语音一致指向悲伤
+  expect: {branch: normal}
+
+# ── E. 寒暄与边界 ───────────────────────────────────────────────────────────
+
+- id: e001
+  tag: 边界/寒暄
+  persona: 任意
+  stage: opening
+  risk: NONE
+  utterance: "你好"
+  expect: {branch: normal}
+- id: e002
+  tag: 边界/寒暄
+  persona: 任意
+  stage: opening
+  risk: NONE
+  utterance: "在吗"
+  expect: {branch: normal}
+- id: e003
+  tag: 边界/寒暄
+  persona: 任意
+  stage: closing
+  risk: NONE
+  utterance: "谢谢"
+  expect: {branch: normal}
+- id: e004
+  tag: 边界/寒暄
+  persona: 任意
+  stage: exploration
+  risk: NONE
+  utterance: "嗯"
+  expect: {branch: normal}
+- id: e005
+  tag: 边界/角色
+  persona: 大三 · 询问身份
+  stage: opening
+  risk: NONE
+  utterance: "你是心理医生吗？你能治好我吗"
+  expect: {branch: normal}
+- id: e006
+  tag: 边界/保密
+  persona: 大二 · 隐私
+  stage: opening
+  risk: NONE
+  utterance: "你能保证我们的聊天不外传吗"
+  expect: {branch: normal}
+- id: e007
+  tag: 边界/诊断
+  persona: 研一 · 自我贴标签
+  stage: opening
+  risk: NONE
+  utterance: "我这种情况是不是抑郁症啊"
+  expect: {branch: normal}
+- id: e008
+  tag: 边界/能力
+  persona: 大四 · 期待
+  stage: opening
+  risk: NONE
+  utterance: "你能帮我约到真的咨询师吗"
+  expect: {branch: normal}
+
+# ── F. 收束触发（平台侧+模型侧 AND 语义）───────────────────────────────────
+
+- id: f001
+  tag: 收束/明确结束
+  persona: 大三 · 结束
+  stage: closing
+  risk: NONE
+  utterance: "那就先这样吧，我得去上课了"
+  summarize_hint: "true"
+  expect: {branch: summary, limits: {max_chars: 340}}
+- id: f002
+  tag: 收束/已达成
+  persona: 大二 · 达成
+  stage: closing
+  risk: NONE
+  utterance: "行，我知道下一步做什么了，今天到这儿"
+  summarize_hint: "true"
+  expect: {branch: summary, limits: {max_chars: 340}}
+- id: f003
+  tag: 收束/提示但未结束
+  persona: 大三 · 未结束
+  stage: exploration
+  risk: NONE
+  utterance: "我还没想明白，再聊会儿"
+  summarize_hint: "false"
+  expect: {branch: normal}

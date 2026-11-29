@@ -26,5 +26,11 @@ data/record/
 .run/
 pytest-of-*/
 
+# ── 评测产物的中间文件（种子/脚本/报告正文入库，原始结果与索引不入库）──
+assets/eval/out/
+assets/eval/.cache/
+assets/eval/logs/
+jieba.cache
+
 # ── 敏感配置（.env 含 API Key；示例文件 .env.example 可入库）────────
 .env

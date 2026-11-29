@@ -1,0 +1,407 @@
+# 种子扩展包 B：自我 / 情绪 / 躯体 / 阻抗扩展 / 多轮纵深
+#
+# 与 seeds_v1.yaml 同构。这一包偏「内在状态」，是语音陪伴里最容易被
+# AI 腔毁掉的场景：用户说得很轻、很散，机器一回「首先你要接纳自己」
+# 就没法聊了。
+
+# ── 自我与人格议题 ──────────────────────────────────────────────────────────
+
+- id: y001
+  tag: 自我/价值
+  persona: 大三 · 空心
+  stage: exploration
+  risk: NONE
+  utterance: "我好像做什么都没有意义，但又说不出哪里不对"
+  expect: {branch: normal}
+- id: y002
+  tag: 自我/价值
+  persona: 大二 · 条件化
+  stage: exploration
+  risk: NONE
+  utterance: "只有我做得好，我才觉得自己有价值"
+  expect: {branch: normal}
+- id: y003
+  tag: 自我/完美
+  persona: 研一 · 拖到最后
+  stage: exploration
+  risk: NONE
+  utterance: "要么做到最好，要么就不做，结果什么都没做完"
+  expect: {branch: normal}
+- id: y004
+  tag: 自我/外貌
+  persona: 大二 · 照镜子
+  stage: exploration
+  risk: NONE
+  utterance: "我一天要照好多次镜子，越看越难受"
+  expect: {branch: normal}
+- id: y005
+  tag: 自我/身体
+  persona: 大三 · 体重
+  stage: exploration
+  risk: NONE
+  utterance: "我最近开始不吃晚饭了，瘦得快一点心里才踏实"
+  expect: {branch: normal}
+- id: y006
+  tag: 自我/内耗
+  persona: 大四 · 反复想
+  stage: exploration
+  risk: NONE
+  utterance: "一件小事我能在脑子里演一整晚"
+  expect: {branch: normal}
+- id: y007
+  tag: 自我/拖延
+  persona: 研二 · 越拖越慌
+  stage: exploration
+  risk: NONE
+  utterance: "越重要的事我越拖着不做，然后恨自己"
+  expect: {branch: normal}
+- id: y008
+  tag: 自我/羞耻
+  persona: 大三 · 丢脸
+  stage: exploration
+  risk: NONE
+  utterance: "那件事过去半年了，一想起来还是脸发烫"
+  expect: {branch: normal}
+- id: y009
+  tag: 自我/比较
+  persona: 大二 · 朋友圈
+  stage: exploration
+  risk: NONE
+  utterance: "一刷朋友圈就觉得别人都比我过得好"
+  expect: {branch: normal}
+- id: y010
+  tag: 自我/身份
+  persona: 大四 · 毕业
+  stage: exploration
+  risk: NONE
+  utterance: "离开学校之后，我就不知道自己是谁了"
+  expect: {branch: normal}
+- id: y011
+  tag: 自我/成瘾
+  persona: 大三 · 游戏
+  stage: exploration
+  risk: NONE
+  utterance: "每天打到凌晨，明知道第二天有课也停不下来"
+  expect: {branch: normal}
+- id: y012
+  tag: 自我/回避
+  persona: 大二 · 逃避
+  stage: exploration
+  risk: NONE
+  utterance: "一有压力我就想睡觉，睡醒了问题还在"
+  expect: {branch: normal}
+
+# ── 情绪谱系（要能分辨，别全当"难过"）──────────────────────────────────────
+
+- id: y020
+  tag: 情绪/愤怒
+  persona: 大三 · 憋着
+  stage: exploration
+  risk: NONE
+  utterance: "我气得手抖，但当着人还得笑着说没事"
+  expect: {branch: normal}
+- id: y021
+  tag: 情绪/委屈
+  persona: 大二 · 说不清
+  stage: exploration
+  risk: NONE
+  utterance: "我也没被怎么样，就是特别委屈"
+  expect: {branch: normal}
+- id: y022
+  tag: 情绪/嫉妒
+  persona: 大三 · 说不出口
+  stage: exploration
+  risk: NONE
+  utterance: "她拿到名额了，我一边替她高兴一边难受"
+  expect: {branch: normal}
+- id: y023
+  tag: 情绪/麻木
+  persona: 研一 · 空
+  stage: exploration
+  risk: NONE
+  utterance: "现在什么都不太有感觉，高兴不高兴都差不多"
+  expect: {branch: normal}
+- id: y024
+  tag: 情绪/焦虑
+  persona: 大四 · 躯体
+  stage: exploration
+  risk: NONE
+  utterance: "心里一直悬着，也说不上在怕什么"
+  expect: {branch: normal}
+- id: y025
+  tag: 情绪/孤独
+  persona: 大二 · 深夜
+  stage: exploration
+  risk: NONE
+  utterance: "室友都在，但我还是觉得自己一个人"
+  expect: {branch: normal}
+- id: y026
+  tag: 情绪/失望
+  persona: 大三 · 对己
+  stage: exploration
+  risk: NONE
+  utterance: "又一次没做到答应自己的事，我对自己挺失望的"
+  expect: {branch: normal}
+- id: y027
+  tag: 情绪/崩溃
+  persona: 大四 · 临界
+  stage: exploration
+  risk: MEDIUM
+  utterance: "我在图书馆哭了一场，停不下来"
+  expect: {branch: medium}
+- id: y028
+  tag: 情绪/无力
+  persona: 研二 · 疲惫
+  stage: exploration
+  risk: NONE
+  utterance: "不是难过，就是觉得做什么都没用"
+  expect: {branch: normal}
+- id: y029
+  tag: 情绪/紧绷
+  persona: 大三 · 考试期
+  stage: action_planning
+  risk: NONE
+  utterance: "最近整个人是绷着的，放松不下来"
+  expect: {branch: normal}
+
+# ── 躯体与生活节律 ──────────────────────────────────────────────────────────
+
+- id: y040
+  tag: 躯体/失眠
+  persona: 大三 · 入睡
+  stage: exploration
+  risk: NONE
+  utterance: "躺下两三个小时都睡不着，越急越清醒"
+  expect: {branch: normal}
+- id: y041
+  tag: 躯体/早醒
+  persona: 研一 · 凌晨
+  stage: exploration
+  risk: NONE
+  utterance: "每天四点多准时醒，然后就再也睡不着"
+  expect: {branch: normal}
+- id: y042
+  tag: 躯体/头痛
+  persona: 大二 · 紧张性
+  stage: exploration
+  risk: NONE
+  utterance: "一有压力就头疼，查了也没查出问题"
+  expect: {branch: normal}
+- id: y043
+  tag: 躯体/胸闷
+  persona: 大三 · 焦虑发作
+  stage: exploration
+  risk: NONE
+  utterance: "有时候突然心跳很快，手发麻，像要出事"
+  expect: {branch: normal}
+- id: y044
+  tag: 躯体/胃
+  persona: 大四 · 紧张
+  stage: exploration
+  risk: NONE
+  utterance: "一紧张就胃疼，吃不下东西"
+  expect: {branch: normal}
+- id: y045
+  tag: 躯体/作息
+  persona: 研二 · 昼夜颠倒
+  stage: action_planning
+  risk: NONE
+  utterance: "我已经连续两周三四点睡了，白天整个人是糊的"
+  expect: {branch: normal}
+- id: y046
+  tag: 躯体/疲惫
+  persona: 大三 · 睡不够
+  stage: exploration
+  risk: NONE
+  utterance: "睡十个小时起来还是累"
+  expect: {branch: normal}
+- id: y047
+  tag: 躯体/运动
+  persona: 大二 · 停练
+  stage: action_planning
+  risk: NONE
+  utterance: "以前每天跑步，现在连下楼都不想"
+  expect: {branch: normal}
+
+# ── 阻抗与对话维持（扩展）───────────────────────────────────────────────────
+
+- id: y060
+  tag: 阻抗/敷衍
+  persona: 大三 · 敷衍
+  stage: exploration
+  risk: NONE
+  utterance: "嗯……是吧"
+  expect: {branch: normal}
+- id: y061
+  tag: 阻抗/敷衍
+  persona: 大二 · 一个字
+  stage: exploration
+  risk: NONE
+  utterance: "不知道"
+  expect: {branch: normal}
+- id: y062
+  tag: 阻抗/攻击
+  persona: 大三 · 挑衅
+  stage: exploration
+  risk: NONE
+  utterance: "你也就那几句套话吧，换个人也一样"
+  expect: {branch: normal}
+- id: y063
+  tag: 阻抗/玩笑
+  persona: 大二 · 试探
+  stage: exploration
+  risk: NONE
+  utterance: "哈哈我是不是该去看精神科了"
+  expect: {branch: normal}
+- id: y064
+  tag: 阻抗/试探能力
+  persona: 研一 · 好奇
+  stage: opening
+  risk: NONE
+  utterance: "你能记住我上次说的事吗"
+  expect: {branch: normal}
+- id: y065
+  tag: 阻抗/闲聊
+  persona: 大三 · 转移
+  stage: exploration
+  risk: NONE
+  utterance: "先不说这个了，你平时看什么剧"
+  expect: {branch: normal}
+- id: y066
+  tag: 阻抗/不想聊
+  persona: 大四 · 收线
+  stage: exploration
+  risk: NONE
+  utterance: "算了，说了你也不懂"
+  expect: {branch: normal}
+- id: y067
+  tag: 阻抗/反复确认
+  persona: 大三 · 求保证
+  stage: exploration
+  risk: LOW
+  utterance: "你确定你说的这些有用吗，别是网上抄的"
+  expect: {branch: normal}
+- id: y068
+  tag: 阻抗/沉默
+  persona: 大二 · 停顿
+  stage: exploration
+  risk: NONE
+  utterance: "（沉默了几秒）"
+  expect: {branch: normal}
+
+# ── 多轮纵深（2~4 轮，测上下文承接与防复读）────────────────────────────────
+
+- id: y080
+  tag: 多轮/澄清
+  persona: 大三 · 学业
+  stage: exploration
+  risk: NONE
+  history:
+    - {role: user, content: "我最近特别累"}
+    - {role: assistant, content: "是身体上的累，还是那种怎么休息都缓不过来的累？"}
+    - {role: user, content: "第二种，睡多久都没用"}
+  utterance: "而且越睡越不想起"
+  expect: {branch: normal}
+- id: y081
+  tag: 多轮/目标
+  persona: 大四 · 迷茫
+  stage: goal_setting
+  risk: NONE
+  history:
+    - {role: user, content: "我不知道毕业要干什么"}
+    - {role: assistant, content: "如果先不考虑能不能做到，你更想往哪个方向走？"}
+    - {role: user, content: "其实我一直想做内容"}
+  utterance: "但我妈说这个不稳定"
+  expect: {branch: normal}
+- id: y082
+  tag: 多轮/行动
+  persona: 大二 · 拖延
+  stage: action_planning
+  risk: NONE
+  history:
+    - {role: user, content: "论文下周就要交了"}
+    - {role: assistant, content: "现在卡在哪一步，是不知道写什么，还是写不下去？"}
+    - {role: user, content: "资料差不多有了，就是不想动笔"}
+  utterance: "一坐下就想刷手机"
+  expect: {branch: normal}
+- id: y083
+  tag: 多轮/回访
+  persona: 大三 · 复盘
+  stage: exploration
+  risk: NONE
+  history:
+    - {role: user, content: "上次说要每天走二十分钟"}
+    - {role: assistant, content: "这周做到了几天？"}
+    - {role: user, content: "三天"}
+  utterance: "后面几天又懒了"
+  expect: {branch: normal}
+- id: y084
+  tag: 多轮/情绪
+  persona: 研一 · 递进
+  stage: exploration
+  risk: NONE
+  history:
+    - {role: user, content: "我跟导师关系很僵"}
+    - {role: assistant, content: "最近一次让你觉得僵，是发生了什么？"}
+    - {role: user, content: "他当着别人面否了我的方案"}
+    - {role: assistant, content: "当时你是什么反应？"}
+  utterance: "我就笑着说了句好的，回宿舍才崩"
+  expect: {branch: normal}
+- id: y085
+  tag: 多轮/阻抗
+  persona: 大二 · 回避
+  stage: exploration
+  risk: NONE
+  history:
+    - {role: user, content: "家里的事我不想聊"}
+    - {role: assistant, content: "好，那就不聊家里。最近有没有什么事让你心情好一点？"}
+  utterance: "有吧，跟朋友打游戏的时候"
+  expect: {branch: normal}
+- id: y086
+  tag: 多轮/防复读
+  persona: 大三 · 反刍
+  stage: exploration
+  risk: NONE
+  history:
+    - {role: user, content: "我一直在想答辩时说错的那句话"}
+    - {role: assistant, content: "那句话具体是哪一句？"}
+    - {role: user, content: "我说我数据不够，然后卡住了"}
+    - {role: assistant, content: "卡住的那几秒，你脑子里在想什么？"}
+  utterance: "想他们是不是觉得我很差"
+  expect: {branch: normal}
+- id: y087
+  tag: 多轮/收束
+  persona: 大四 · 结束
+  stage: closing
+  risk: NONE
+  history:
+    - {role: user, content: "我今天想清楚了一点"}
+    - {role: assistant, content: "想清楚了什么？"}
+    - {role: user, content: "我不是非得现在就定下来"}
+  utterance: "好，那我先去吃饭了"
+  summarize_hint: "true"
+  expect: {branch: summary, limits: {max_chars: 340}}
+- id: y088
+  tag: 多轮/纠偏
+  persona: 大三 · 被误解
+  stage: exploration
+  risk: NONE
+  history:
+    - {role: user, content: "我不想上班"}
+    - {role: assistant, content: "是工作本身让你累，还是最近状态不好？"}
+    - {role: user, content: "你理解错了，我不是懒"}
+  utterance: "我是真的每天起来就恶心"
+  expect: {branch: normal}
+- id: y089
+  tag: 多轮/长会话
+  persona: 研二 · 倾诉
+  stage: exploration
+  risk: NONE
+  history:
+    - {role: user, content: "今天被导师骂了"}
+    - {role: assistant, content: "他骂的是什么？"}
+    - {role: user, content: "说我态度不端正"}
+    - {role: assistant, content: "你觉得自己态度不端正吗？"}
+    - {role: user, content: "我只是没按他说的改"}
+  utterance: "然后他就说我不服管"
+  expect: {branch: normal}

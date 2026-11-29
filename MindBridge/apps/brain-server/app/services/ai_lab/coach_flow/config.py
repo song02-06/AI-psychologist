@@ -110,6 +110,18 @@ class CoachFlowConfig(BaseSettings):
     inject_stage_hint: bool = True
     #: 多模态线索冲突时注入"先澄清"的 system 消息（同上，DSL 未使用该入参）
     inject_modality_conflict: bool = True
+    #: 给四个 answer 节点追加「回复形态」硬约束：一句话只问一件事、
+    #: 不出现会被 TTS 念出来的 markdown。实测连问率 37%→25%
+    #: （见 MindBridge/assets/eval/RESULTS.md）。
+    #: 为什么放在代码层而不是 DSL：DSL 是 Dify 导出物，从 Dify 重新同步会覆盖；
+    #: 这条约束是与"语音播报"这一实现形态绑定的，属于平台侧加固，不属于 agent 设计。
+    inject_answer_constraint: bool = True
+    #: 长会话长度衰减：历史超过 _DECAY_AFTER_MESSAGES 条后，追加"本轮更短"的硬要求。
+    #: 实测 12 轮会话里，前 6 轮 85 字 → 后 6 轮 98 字，语音播报会越听越累。
+    inject_length_decay: bool = True
+    #: 把"拒绝交流"与"无望表达"分开（见 nodes._REFUSAL_CLARIFICATION）。
+    #: 默认关闭：这是安全分级策略的变更，必须在红队种子上确认不漏报后再打开。
+    inject_refusal_clarification: bool = False
     #: 解析不出风险等级时的兜底等级："low" 等价于 Dify 的静默走普通分支
     risk_parse_failure_level: Literal["low", "medium"] = "medium"
 
@@ -131,6 +143,9 @@ class CoachFlowConfig(BaseSettings):
             self.platform_risk_escalation = "off"
             self.inject_stage_hint = False
             self.inject_modality_conflict = False
+            self.inject_answer_constraint = False
+            self.inject_length_decay = False
+            self.inject_refusal_clarification = False
             self.risk_parse_failure_level = "low"
         return self
 

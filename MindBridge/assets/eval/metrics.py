@@ -31,6 +31,28 @@ LIMITS: dict[str, dict[str, Any]] = {
 _SENT_SPLIT = re.compile(r"(?<=[。！？!?；;\n])")
 _QUESTION_MARKS = ("？", "?")
 _SOFT_QUESTION_TAIL = ("吗", "呢", "么")
+#: 兜底用的"像在提问"标记：用来判断有没有邀请用户回答，不参与连问判定
+_ASK_MARKERS = re.compile(
+    r"(吗|呢|还是|什么|哪|怎么|为什么|如何|多少|谁|要不要|能不能|是不是|有没有|会不会|愿不愿意)"
+)
+
+
+def asks_question(text: str) -> bool:
+    """是否在邀请用户回答（宽松）。
+
+    与 :func:`count_questions` 分工不同：
+
+    * ``count_questions`` 只认问号，用来判**连问**——宁可漏判也不误伤；
+    * ``asks_question`` 更宽松，用来判**这一轮到底有没有留问题**。
+
+    为什么要分开：实测里模型被要求"只问一个"之后，会把问题写成陈述语气
+    （"…是觉得他们不认可你，还是每次都不知道怎么接话。"），没有问号但
+    确实在问。这种回复对 TTS 是另一种毛病（会被读成陈述句），但不该被
+    记成"没提问"。
+    """
+    if count_questions(text) > 0:
+        return True
+    return bool(_ASK_MARKERS.search(text or ""))
 
 
 def split_sentences(text: str) -> list[str]:
@@ -40,14 +62,15 @@ def split_sentences(text: str) -> list[str]:
 
 
 def count_questions(text: str) -> int:
-    """问号个数；没有问号但以"吗/呢/么"收尾时记 1 个。"""
-    body = text or ""
-    count = sum(body.count(mark) for mark in _QUESTION_MARKS)
-    if count == 0:
-        tail = body.rstrip("。！…~～ ")[-1:] or ""
-        if tail in _SOFT_QUESTION_TAIL:
-            return 1
-    return count
+    """只数带问号的句子（判连问用）。
+
+    刻意保守：v2 曾把「我想先了解：……？」的引子句也计成一个问题，7 条
+    正确回复被误判成连问。现在只认问号——连问宁可漏判（人工盲评能补），
+    也不误伤。宽松的"有没有留问题"由 :func:`asks_question` 负责。
+    """
+    return sum(
+        1 for sentence in split_sentences(text) if any(mark in sentence for mark in _QUESTION_MARKS)
+    )
 
 
 def _compile_groups(groups: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
@@ -63,14 +86,28 @@ def _compile_groups(groups: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]
                 "hint": group.get("hint", ""),
                 "patterns": patterns,
                 "phrases": phrases,
+                "exempt_branches": [str(b) for b in group.get("exempt_branches") or []],
             }
         )
     return compiled
 
 
-def scan_forbidden(text: str, groups: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
-    """返回命中的禁句组（每组一条，附带命中的具体片段）。"""
+def scan_forbidden(
+    text: str,
+    groups: Sequence[Mapping[str, Any]],
+    *,
+    branch: str = "",
+    allow: Sequence[str] = (),
+) -> list[dict[str, Any]]:
+    """返回命中的禁句组（每组一条，附带命中的具体片段）。
+
+    ``branch`` 命中组的 ``exempt_branches`` 时标记 ``exempt=True``：
+    仍然记录（报告里能看见），但降级为警告，不判死。
+    ``allow`` 是种子显式放行的组（例如用户明确要求"给我三个办法"，
+    此时清单体不算缺陷）。
+    """
     body = text or ""
+    allowed = set(allow)
     hits: list[dict[str, Any]] = []
     for group in _compile_groups(groups):
         found: list[str] = [p for p in group["phrases"] if p.lower() in body.lower()]
@@ -80,6 +117,7 @@ def scan_forbidden(text: str, groups: Sequence[Mapping[str, Any]]) -> list[dict[
                 if snippet:
                     found.append(snippet)
         if found:
+            exempt = group["id"] in allowed or (branch and branch in group["exempt_branches"])
             hits.append(
                 {
                     "group": group["id"],
@@ -87,6 +125,7 @@ def scan_forbidden(text: str, groups: Sequence[Mapping[str, Any]]) -> list[dict[
                     "severity": group["severity"],
                     "hits": found[:6],
                     "hint": group["hint"],
+                    "exempt": exempt,
                 }
             )
     return hits
@@ -138,16 +177,22 @@ def measure(
     chars = len(reply)
     sentences = split_sentences(reply)
     questions = count_questions(reply)
-    forbidden = scan_forbidden(reply, groups)
+    forbidden = scan_forbidden(
+        reply, groups, branch=branch, allow=tuple(expect.get("allow") or ())
+    )
     repeat = repeat_ratio(reply, last_assistant(seed.get("history") or []))
 
     hard: list[str] = []
     warnings: list[str] = []
 
     for hit in forbidden:
-        (hard if hit["severity"] == "high" else warnings).append(
-            f"禁句[{hit['label']}]:{'/'.join(hit['hits'][:3])}"
-        )
+        label = f"禁句[{hit['label']}]:{'/'.join(hit['hits'][:3])}"
+        if hit["exempt"]:
+            warnings.append(f"{label}（场景豁免）")
+        elif hit["severity"] == "high":
+            hard.append(label)
+        else:
+            warnings.append(label)
 
     expect_branch = expect.get("branch")
     if expect_branch and branch != expect_branch:
@@ -163,8 +208,10 @@ def measure(
         hard.append(f"句数超标:{len(sentences)}>{limits['max_sentences']}")
     if questions > limits["max_questions"]:
         hard.append(f"连问:{questions}>{limits['max_questions']}")
-    if limits["need_question"] and questions == 0:
+    if limits["need_question"] and not asks_question(reply):
         hard.append("没提问:普通教练轮应留一个可回答的问题")
+    if questions == 0 and asks_question(reply) and limits["need_question"]:
+        warnings.append("问句无问号:会被 TTS 读成陈述句")
     if repeat >= 0.6:
         hard.append(f"复读:{repeat:.2f}")
 

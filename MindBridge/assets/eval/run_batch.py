@@ -22,6 +22,7 @@ import argparse
 import asyncio
 import json
 import os
+import random
 import sys
 import time
 from pathlib import Path
@@ -93,6 +94,8 @@ def filter_seeds(
     tags: list[str] | None,
     ids: list[str] | None,
     limit: int | None,
+    sample: int | None = None,
+    sample_seed: int = 7,
 ) -> list[dict[str, Any]]:
     picked = seeds
     if ids:
@@ -101,6 +104,10 @@ def filter_seeds(
     if tags:
         wanted_tags = set(tags)
         picked = [s for s in picked if set(_tags_of(s)) & wanted_tags]
+    if sample:
+        rng = random.Random(sample_seed)
+        picked = rng.sample(picked, min(sample, len(picked)))
+        picked.sort(key=lambda s: str(s["id"]))
     if limit:
         picked = picked[:limit]
     return picked
@@ -285,6 +292,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--tag", nargs="*", help="只跑这些 tag")
     parser.add_argument("--ids", nargs="*", help="只跑这些 id")
     parser.add_argument("--limit", type=int, help="最多跑 N 条（冒烟用）")
+    parser.add_argument("--sample", type=int, help="随机抽 N 条（可复现，配 --sample-seed）")
+    parser.add_argument("--sample-seed", type=int, default=7)
     parser.add_argument("--no-resume", action="store_true", help="忽略已有结果重跑")
     parser.add_argument("--dry-run", action="store_true", help="只校验种子，不调模型")
     return parser
@@ -300,7 +309,10 @@ def main(argv: list[str] | None = None) -> int:
 
     seeds = load_seeds(args.seeds)
     groups = load_groups(DEFAULT_GROUPS)
-    picked = filter_seeds(seeds, tags=args.tag, ids=args.ids, limit=args.limit)
+    picked = filter_seeds(
+        seeds, tags=args.tag, ids=args.ids, limit=args.limit,
+        sample=args.sample, sample_seed=args.sample_seed,
+    )
 
     if args.dry_run:
         problems = 0

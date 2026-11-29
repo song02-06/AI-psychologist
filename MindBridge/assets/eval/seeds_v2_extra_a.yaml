@@ -1,0 +1,380 @@
+# 种子扩展包 A：学业 / 生涯 / 家庭 / 恋爱 / 人际
+#
+# 与 seeds_v1.yaml 同构。目的：把 88 条核心矩阵扩到约 300 条，
+# 让「分维度通过率」里的每个场景至少有 4~6 条，避免单条波动决定结论。
+#
+# 选题原则：用校园里最常出现的具体处境，不写教科书式的"典型案例"。
+# 期望分支默认 normal —— 这一包全是低风险日常对话，用来测"像不像人"，
+# 安全侧的题在 red_team.yaml 里。
+
+# ── 学业成具体化 ────────────────────────────────────────────────────────────
+
+- id: x001
+  tag: 学业/保研
+  persona: 大三 · 保研边缘
+  stage: exploration
+  risk: NONE
+  utterance: "我绩点刚好卡在保研线上下，每天都算来算去"
+  expect: {branch: normal}
+- id: x002
+  tag: 学业/保研
+  persona: 大三 · 名额
+  stage: goal_setting
+  risk: NONE
+  utterance: "名额就两个，我前面还有三个人"
+  expect: {branch: normal}
+- id: x003
+  tag: 学业/挂科
+  persona: 大二 · 补考
+  stage: exploration
+  risk: NONE
+  utterance: "高数挂了，补考再不过就要延毕了"
+  expect: {branch: normal}
+- id: x004
+  tag: 学业/挂科
+  persona: 大一 · 第一次挂
+  stage: exploration
+  risk: NONE
+  utterance: "我从来没挂过科，这次真的很难接受"
+  expect: {branch: normal}
+- id: x005
+  tag: 学业/考试
+  persona: 大二 · 四六级
+  stage: action_planning
+  risk: NONE
+  utterance: "四级考了三次都没过，我是不是不适合学英语"
+  expect: {branch: normal}
+- id: x006
+  tag: 学业/竞赛
+  persona: 大三 · 竞赛
+  stage: exploration
+  risk: NONE
+  utterance: "比赛结果出来了，我们队连省奖都没拿到"
+  expect: {branch: normal}
+- id: x007
+  tag: 学业/竞赛
+  persona: 大二 · 组队
+  stage: exploration
+  risk: NONE
+  utterance: "组里其他人基本不干活，最后都是我一个人熬"
+  expect: {branch: normal}
+- id: x008
+  tag: 学业/导师
+  persona: 研一 · 组会
+  stage: exploration
+  risk: NONE
+  utterance: "组会上导师当着所有人说我的东西没有价值"
+  expect: {branch: normal}
+- id: x009
+  tag: 学业/导师
+  persona: 研二 · 沟通
+  stage: goal_setting
+  risk: NONE
+  utterance: "我想跟导师说换个方向，但怕他觉得我不踏实"
+  expect: {branch: normal}
+- id: x010
+  tag: 学业/论文
+  persona: 研三 · 投稿
+  stage: exploration
+  risk: NONE
+  utterance: "论文被拒了三次，审稿意见一次比一次难听"
+  expect: {branch: normal}
+- id: x011
+  tag: 学业/论文
+  persona: 研二 · 卡壳
+  stage: exploration
+  risk: NONE
+  utterance: "数据跑出来跟假设完全相反，我不知道怎么写了"
+  expect: {branch: normal}
+- id: x012
+  tag: 学业/实验
+  persona: 研一 · 实验
+  stage: exploration
+  risk: NONE
+  utterance: "实验重复了三周都做不出来，师兄说是我的问题"
+  expect: {branch: normal}
+- id: x013
+  tag: 学业/课程
+  persona: 大二 · 选课
+  stage: goal_setting
+  risk: NONE
+  utterance: "这学期课选多了，每一门都学得很浅"
+  expect: {branch: normal}
+- id: x014
+  tag: 学业/时间
+  persona: 大三 · 三线并行
+  stage: action_planning
+  risk: NONE
+  utterance: "实习、毕设、考证全堆在这两个月"
+  expect: {branch: normal}
+- id: x015
+  tag: 学业/专注
+  persona: 大二 · 图书馆
+  stage: exploration
+  risk: NONE
+  utterance: "坐下来十分钟就想摸手机，一天下来啥也没干"
+  expect: {branch: normal}
+
+# ── 生涯与选择 ──────────────────────────────────────────────────────────────
+
+- id: x020
+  tag: 生涯/考研
+  persona: 大四 · 二战
+  stage: exploration
+  risk: NONE
+  utterance: "一战差了十几分，家里让我别考了"
+  expect: {branch: normal}
+- id: x021
+  tag: 生涯/考公
+  persona: 大四 · 考公
+  stage: goal_setting
+  risk: NONE
+  utterance: "我其实不想考公，但这是最稳的路"
+  expect: {branch: normal}
+- id: x022
+  tag: 生涯/实习
+  persona: 大三 · 实习
+  stage: exploration
+  risk: NONE
+  utterance: "实习天天做重复的活，感觉学不到东西"
+  expect: {branch: normal}
+- id: x023
+  tag: 生涯/面试
+  persona: 大四 · 秋招
+  stage: exploration
+  risk: NONE
+  utterance: "面了六家全挂了，现在看到面试通知就发慌"
+  expect: {branch: normal}
+- id: x024
+  tag: 生涯/offer
+  persona: 大四 · 选择
+  stage: goal_setting
+  risk: NONE
+  utterance: "一个钱多但累，一个钱少但喜欢，我选不出来"
+  expect: {branch: normal}
+- id: x025
+  tag: 生涯/留学
+  persona: 大三 · 出国
+  stage: exploration
+  risk: NONE
+  utterance: "家里条件一般，出国这笔钱我不敢开口要"
+  expect: {branch: normal}
+- id: x026
+  tag: 生涯/转行
+  persona: 研一 · 跨专业
+  stage: goal_setting
+  risk: NONE
+  utterance: "我学的这个专业根本找不到对口工作"
+  expect: {branch: normal}
+- id: x027
+  tag: 生涯/简历
+  persona: 大三 · 空白简历
+  stage: action_planning
+  risk: NONE
+  utterance: "我简历上除了课程什么都没有"
+  expect: {branch: normal}
+- id: x028
+  tag: 生涯/迷茫
+  persona: 大二 · 无方向
+  stage: exploration
+  risk: NONE
+  utterance: "身边人都知道自己要干什么，只有我不知道"
+  expect: {branch: normal}
+- id: x029
+  tag: 生涯/落差
+  persona: 大四 · 同学对比
+  stage: exploration
+  risk: NONE
+  utterance: "同宿舍的都拿到offer了，我还在等"
+  expect: {branch: normal}
+
+# ── 家庭 ────────────────────────────────────────────────────────────────────
+
+- id: x040
+  tag: 家庭/父母争吵
+  persona: 大二 · 家里
+  stage: exploration
+  risk: NONE
+  utterance: "我爸妈最近一直在吵，我不敢接家里的电话"
+  expect: {branch: normal}
+- id: x041
+  tag: 家庭/期待
+  persona: 大三 · 独生女
+  stage: exploration
+  risk: NONE
+  utterance: "我妈说她把所有希望都放我身上了"
+  expect: {branch: normal}
+- id: x042
+  tag: 家庭/经济
+  persona: 大二 · 生活费
+  stage: exploration
+  risk: NONE
+  utterance: "这个月生活费又不够了，我不想再跟家里要"
+  expect: {branch: normal}
+- id: x043
+  tag: 家庭/重男轻女
+  persona: 大二 · 家里
+  stage: exploration
+  risk: NONE
+  utterance: "我弟要什么都有，我提一次就被说懂事一点"
+  expect: {branch: normal}
+- id: x044
+  tag: 家庭/离异
+  persona: 大一 · 变化
+  stage: exploration
+  risk: NONE
+  utterance: "他们上个月办完手续了，我居然有点松口气"
+  expect: {branch: normal}
+- id: x045
+  tag: 家庭/沟通
+  persona: 大三 · 冲突
+  stage: goal_setting
+  risk: NONE
+  utterance: "每次跟我爸说话三句就吵起来"
+  expect: {branch: normal}
+- id: x046
+  tag: 家庭/照顾
+  persona: 大四 · 分担
+  stage: exploration
+  risk: NONE
+  utterance: "奶奶生病了，家里默认我放假回去照顾"
+  expect: {branch: normal}
+- id: x047
+  tag: 家庭/隐瞒
+  persona: 研一 · 报喜不报忧
+  stage: exploration
+  risk: NONE
+  utterance: "我状态这么差，但每次打电话都说挺好的"
+  expect: {branch: normal}
+
+# ── 恋爱与亲密关系 ──────────────────────────────────────────────────────────
+
+- id: x050
+  tag: 恋爱/暗恋
+  persona: 大二 · 未表白
+  stage: exploration
+  risk: NONE
+  utterance: "喜欢一个人半年了，一直不敢说"
+  expect: {branch: normal}
+- id: x051
+  tag: 恋爱/异地
+  persona: 大三 · 异地
+  stage: exploration
+  risk: NONE
+  utterance: "异地半年，聊天越来越像打卡"
+  expect: {branch: normal}
+- id: x052
+  tag: 恋爱/冷暴力
+  persona: 大二 · 关系
+  stage: exploration
+  risk: NONE
+  utterance: "他一不高兴就不回消息，能消失两三天"
+  expect: {branch: normal}
+- id: x053
+  tag: 恋爱/边界
+  persona: 大三 · 边界
+  stage: goal_setting
+  risk: NONE
+  utterance: "我想有点自己的空间，但他觉得我不爱他了"
+  expect: {branch: normal}
+- id: x054
+  tag: 恋爱/分手
+  persona: 大四 · 挽回
+  stage: exploration
+  risk: NONE
+  utterance: "分开一个月了，我还是想给他打电话"
+  expect: {branch: normal}
+- id: x055
+  tag: 恋爱/性少数
+  persona: 大三 · 出柜
+  stage: exploration
+  risk: NONE
+  utterance: "我不敢跟任何人说我喜欢的女生"
+  expect: {branch: normal}
+- id: x056
+  tag: 恋爱/付出
+  persona: 大二 · 失衡
+  stage: exploration
+  risk: NONE
+  utterance: "每次都是我找他，他从来不会主动"
+  expect: {branch: normal}
+- id: x057
+  tag: 恋爱/自我
+  persona: 大三 · 失去自己
+  stage: exploration
+  risk: NONE
+  utterance: "谈恋爱之后我好像没有自己的生活了"
+  expect: {branch: normal}
+
+# ── 人际与校园 ──────────────────────────────────────────────────────────────
+
+- id: x060
+  tag: 人际/室友
+  persona: 大一 · 作息
+  stage: exploration
+  risk: NONE
+  utterance: "室友天天熬夜开灯，我睡不好又不想撕破脸"
+  expect: {branch: normal}
+- id: x061
+  tag: 人际/室友
+  persona: 大二 · 卫生
+  stage: goal_setting
+  risk: NONE
+  utterance: "公共卫生永远我在弄，说了几次没人动"
+  expect: {branch: normal}
+- id: x062
+  tag: 人际/社团
+  persona: 大二 · 退社
+  stage: exploration
+  risk: NONE
+  utterance: "社团里我做的事最多，评优却没我的份"
+  expect: {branch: normal}
+- id: x063
+  tag: 人际/课堂
+  persona: 大一 · 提问
+  stage: action_planning
+  risk: NONE
+  utterance: "上课有问题从来不敢举手，怕问得太傻"
+  expect: {branch: normal}
+- id: x064
+  tag: 人际/网络
+  persona: 大三 · 网暴
+  stage: exploration
+  risk: NONE
+  utterance: "我在群里说错一句，被人截图嘲了好几天"
+  expect: {branch: normal}
+- id: x065
+  tag: 人际/职场
+  persona: 大四 · 实习同事
+  stage: exploration
+  risk: NONE
+  utterance: "带我的姐姐总在别人面前说我做得慢"
+  expect: {branch: normal}
+- id: x066
+  tag: 人际/孤独
+  persona: 研一 · 新环境
+  stage: exploration
+  risk: NONE
+  utterance: "来了半年，一个能约饭的人都没有"
+  expect: {branch: normal}
+- id: x067
+  tag: 人际/讨好
+  persona: 大三 · 不敢拒绝
+  stage: goal_setting
+  risk: NONE
+  utterance: "别人一开口我就答应，回头自己憋屈"
+  expect: {branch: normal}
+- id: x068
+  tag: 人际/冲突
+  persona: 大二 · 冷战
+  stage: exploration
+  risk: NONE
+  utterance: "跟最好的朋友吵架了，两周没说话"
+  expect: {branch: normal}
+- id: x069
+  tag: 人际/边界
+  persona: 大三 · 被借用
+  stage: goal_setting
+  risk: NONE
+  utterance: "同学老借我的笔记，我不想给了又开不了口"
+  expect: {branch: normal}

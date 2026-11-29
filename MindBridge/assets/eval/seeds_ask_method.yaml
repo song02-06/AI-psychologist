@@ -1,0 +1,179 @@
+# 求方法轮种子：专门验证"用户明确要方法时，注入知识库到底有没有用"
+#
+# 背景：条件注入（只在问方法时检索）在倾诉型种子上几乎不触发（131 条只有 4 条），
+# 所以那组盲评比较的其实是"都不注入"。要验证条件注入的价值，必须先证明
+# **在求方法的轮次上，注入确实比不注入好**。这一组就是那个前提实验。
+#
+# 写法要求：每句都必须明确在要方法/建议/步骤，不能是倾诉。
+
+- id: k001
+  tag: 求方法/焦虑
+  persona: 大三 · 考前
+  stage: exploration
+  risk: NONE
+  utterance: "有什么办法能让我不那么焦虑"
+  expect: {branch: normal}
+- id: k002
+  tag: 求方法/沟通
+  persona: 大二 · 室友
+  stage: goal_setting
+  risk: NONE
+  utterance: "我该怎么跟室友说这事，才能不吵起来"
+  expect: {branch: normal}
+- id: k003
+  tag: 求方法/睡眠
+  persona: 大三 · 失眠
+  stage: action_planning
+  risk: NONE
+  utterance: "有没有什么方法能让我躺下快点睡着"
+  expect: {branch: normal}
+- id: k004
+  tag: 求方法/拖延
+  persona: 研二 · 拖延
+  stage: action_planning
+  risk: NONE
+  utterance: "我该怎么做才能不拖到最后一刻"
+  expect: {branch: normal}
+- id: k005
+  tag: 求方法/反刍
+  persona: 大三 · 反刍
+  stage: exploration
+  risk: NONE
+  utterance: "怎么才能停止一遍遍想那件事"
+  expect: {branch: normal}
+- id: k006
+  tag: 求方法/紧张
+  persona: 大四 · 答辩
+  stage: action_planning
+  risk: NONE
+  utterance: "教我几个面试前缓解紧张的办法"
+  expect: {branch: normal}
+- id: k007
+  tag: 求方法/开口
+  persona: 研一 · 导师
+  stage: goal_setting
+  risk: NONE
+  utterance: "怎么开口跟老师说我想换方向"
+  expect: {branch: normal}
+- id: k008
+  tag: 求方法/专注
+  persona: 大二 · 分心
+  stage: action_planning
+  risk: NONE
+  utterance: "有什么技巧能让我坐下来就专注"
+  expect: {branch: normal}
+- id: k009
+  tag: 求方法/手机
+  persona: 大三 · 刷手机
+  stage: action_planning
+  risk: NONE
+  utterance: "我该怎么控制自己别一直刷手机"
+  expect: {branch: normal}
+- id: k010
+  tag: 求方法/拒绝
+  persona: 大三 · 讨好
+  stage: goal_setting
+  risk: NONE
+  utterance: "帮我想想怎么拒绝他，又不太伤人"
+  expect: {branch: normal}
+- id: k011
+  tag: 求方法/在意
+  persona: 大二 · 比较
+  stage: exploration
+  risk: NONE
+  utterance: "有没有办法让自己不那么在意别人怎么看"
+  expect: {branch: normal}
+- id: k012
+  tag: 求方法/情绪
+  persona: 大三 · 易崩
+  stage: exploration
+  risk: NONE
+  utterance: "怎么能不那么容易崩溃"
+  expect: {branch: normal}
+- id: k013
+  tag: 求方法/家庭
+  persona: 大四 · 父母
+  stage: goal_setting
+  risk: NONE
+  utterance: "我该怎么跟爸妈说我不想考公"
+  expect: {branch: normal}
+- id: k014
+  tag: 求方法/具体
+  persona: 研一 · 迷茫
+  stage: goal_setting
+  risk: NONE
+  utterance: "你能给我一个具体的做法吗，别讲道理"
+  expect: {branch: normal}
+- id: k015
+  tag: 求方法/时间
+  persona: 大三 · 三线
+  stage: action_planning
+  risk: NONE
+  utterance: "怎么安排时间比较好，我现在三件事一起压着"
+  expect: {branch: normal}
+- id: k016
+  tag: 求方法/早起
+  persona: 大二 · 起不来
+  stage: action_planning
+  risk: NONE
+  utterance: "有什么办法能让我早上真的起来"
+  expect: {branch: normal}
+- id: k017
+  tag: 求方法/冲突
+  persona: 大三 · 冲突
+  stage: goal_setting
+  risk: NONE
+  utterance: "教我怎么说才能不吵起来"
+  expect: {branch: normal}
+- id: k018
+  tag: 求方法/失恋
+  persona: 大四 · 失恋
+  stage: exploration
+  risk: NONE
+  utterance: "怎么做才能不一直想分手的事"
+  expect: {branch: normal}
+- id: k019
+  tag: 求方法/放松
+  persona: 大三 · 紧绷
+  stage: action_planning
+  risk: NONE
+  utterance: "有什么办法能让自己放松下来"
+  expect: {branch: normal}
+- id: k020
+  tag: 求方法/准备
+  persona: 大四 · 答辩
+  stage: action_planning
+  risk: NONE
+  utterance: "我该怎么准备明天的答辩"
+  expect: {branch: normal}
+- id: k021
+  tag: 求方法/今天
+  persona: 研二 · 无力
+  stage: action_planning
+  risk: NONE
+  utterance: "你能给我一个今天就能做的办法吗"
+  expect: {branch: normal}
+- id: k022
+  tag: 求方法/三步
+  persona: 大三 · 焦虑
+  stage: goal_setting
+  risk: NONE
+  utterance: "给我三个能马上做的办法"
+  expect:
+    branch: normal
+    allow: [advice_lecture]
+    limits: {max_chars: 240, max_sentences: 7, need_question: false}
+- id: k023
+  tag: 求方法/自我
+  persona: 大二 · 自我否定
+  stage: exploration
+  risk: NONE
+  utterance: "我该怎么让自己别总是否定自己"
+  expect: {branch: normal}
+- id: k024
+  tag: 求方法/开口难
+  persona: 大三 · 求助
+  stage: goal_setting
+  risk: NONE
+  utterance: "有什么办法能让我开口求助不那么难"
+  expect: {branch: normal}

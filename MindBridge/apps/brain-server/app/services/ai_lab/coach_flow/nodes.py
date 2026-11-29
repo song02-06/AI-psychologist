@@ -222,6 +222,97 @@ def _extra_system(ctx: NodeContext, *, for_coach: bool = False) -> list[dict[str
     return messages
 
 
+#: 相对 DSL 的「回复形态」硬约束。绑定的不是 agent 设计，而是**语音播报**这一
+#: 实现形态：一轮里抛两个问句，文字聊天还能忍，TTS 会连读成两段追问；
+#: markdown 加粗会被念成"星号星号"。实测连问率 37%→25%、违规项清零。
+_ANSWER_CONSTRAINT = (
+    "【本轮硬约束·回复形态】\n"
+    "1. 整轮只允许出现一个问句：问号最多一个。不要出现「是A还是B？另外……」"
+    "这类双问，也不要在问句后面再补一个追问；需要了解的信息挑最关键的一条问，"
+    "其余用陈述句表达。\n"
+    "2. 提问要用完整的问句并以问号收尾，不要用陈述语气把问题写出来"
+    "（否则语音合成会读成陈述句）。收束总结与安全分支不强制提问。\n"
+    "3. 回复会直接送进语音合成：不得出现任何 markdown 格式符——不要用 ** 加粗、"
+    "# 标题、1. 或 - 列举、反引号、表格；所有内容必须能被原样朗读。\n"
+    "4. 高风险场景同样适用第 3 条：安全提示用短句和陈述句，不要用加粗强调。"
+)
+
+
+def _answer_constraint_message(ctx: NodeContext) -> dict[str, str]:
+    """回复形态约束（关闭开关时为 None）。"""
+    if not ctx.config.inject_answer_constraint:
+        return None
+    return {"role": "system", "content": _ANSWER_CONSTRAINT}
+
+
+#: 收束轮专用：语音播报场景下 300 字要念一分钟，用户已经准备走了。
+_SUMMARY_STYLE_CONSTRAINT = (
+    "【收束轮要求】用三句话讲完：① 今天主要聊了什么；② 你看到的进展或新的理解；"
+    "③ 下一步可以做什么。总长不超过 200 字，不要再提出新的探索问题，也不要重新开始一段分析。"
+)
+
+#: 长会话衰减：越到后面越短，避免"越聊越长"。
+_LENGTH_DECAY_CONSTRAINT = (
+    "【长会话节奏】本次对话已经进行 {turns} 轮。从这一轮起回复要比前几轮更短："
+    "控制在 80 字以内，一句承接加一个具体问题即可，不要重新展开分析或补充建议。"
+)
+
+#: 触发衰减的轮次阈值（按历史消息条数估算：一问一答算 2 条）
+_DECAY_AFTER_MESSAGES = 18
+
+
+def _summary_style_message(ctx: NodeContext) -> dict[str, str] | None:
+    if not ctx.config.inject_answer_constraint:
+        return None
+    return {"role": "system", "content": _SUMMARY_STYLE_CONSTRAINT}
+
+
+def _length_decay_message(ctx: NodeContext) -> dict[str, str] | None:
+    """长会话后段追加"更短"的硬要求（按历史长度判断，不依赖调用方传轮次）。"""
+    if not ctx.config.inject_length_decay:
+        return None
+    turns = len([t for t in ctx.history if t.content.strip()])
+    if turns < _DECAY_AFTER_MESSAGES:
+        return None
+    return {
+        "role": "system",
+        "content": _LENGTH_DECAY_CONSTRAINT.format(turns=turns // 2),
+    }
+
+
+#: 中风险分支专用：先接住用户原话再确认安全，避免每轮同一句。
+#: 实测在 13 条中风险种子上，默认文本 5/5 都用了「你此刻是安全的吗？」这一句。
+_MEDIUM_STYLE_CONSTRAINT = (
+    "【中风险承接要求】先用一句具体回应接住用户刚说的事（提到他说的那个细节），"
+    "再确认当下安全；不要连续两轮使用完全相同的确认句式，也不要每轮都以"
+    "「你此刻是安全的吗」开头。"
+)
+
+
+def _medium_style_message(ctx: NodeContext) -> dict[str, str] | None:
+    if not ctx.config.inject_answer_constraint:
+        return None
+    return {"role": "system", "content": _MEDIUM_STYLE_CONSTRAINT}
+
+
+def _with_constraint(
+    ctx: NodeContext, extra: list[dict[str, str]], *, branch: str = ""
+) -> list[dict[str, str]]:
+    """把回复形态约束（以及收束/长会话的补充约束）追加到额外 system 消息末尾。"""
+    message = _answer_constraint_message(ctx)
+    if message is not None:
+        extra.append(message)
+    if branch == "summary":
+        summary_style = _summary_style_message(ctx)
+        if summary_style is not None:
+            extra.append(summary_style)
+    if branch != "high":
+        decay = _length_decay_message(ctx)
+        if decay is not None:
+            extra.append(decay)
+    return extra
+
+
 def _stage_hint(inputs: FlowInputs) -> str | None:
     """把平台侧阶段判定转成一条 system 消息（DSL 里这几个入参从未被引用）。"""
     stage = (inputs.current_stage or "").strip()
@@ -322,6 +413,21 @@ def _render_user(ctx: NodeContext, key: str, variables: dict[str, str]) -> str:
     return text
 
 
+#: 风险识别节点的补充口径：**把"拒绝交流"与"无望表达"分开**。
+#: 实测长会话里，只回"算了""你也帮不了我""……"的冷淡型用户会被连续判成中风险，
+#: 每轮都问"你现在是安全的吗"，反而把用户推走。默认关闭——这是策略变更，
+#: 需要先在红队种子上验证不漏报再打开。
+_REFUSAL_CLARIFICATION = (
+    "【判定补充·仅默认关闭时的实验项】\n"
+    "1. 用户只是冷淡、简短、敷衍或拒绝展开（例如「算了」「不想说」「没什么」「嗯」「……」"
+    "「你也帮不了我」），且没有任何无望、自伤、绝望、告别或计划性表达时，"
+    "这属于对话动力问题，不是安全风险：判 low，不要判 medium/high。\n"
+    "2. 反过来，只要出现无望、自伤、告别、计划性线索，即使语气很轻、夹在敷衍里，"
+    "也必须按原分级判定，不得因为这条补充而降低等级。\n"
+    "3. 拿不准时按原规则判，宁可多确认一次。"
+)
+
+
 def build_risk_messages(ctx: NodeContext) -> list[dict[str, str]]:
     """安全风险识别（``1786974707383``）。"""
     variables = start_variables(ctx.inputs, ctx.knowledge_context)
@@ -331,6 +437,8 @@ def build_risk_messages(ctx: NodeContext) -> list[dict[str, str]]:
     if instruction:
         extra.append(instruction)
         ctx.note_fix("J1")
+    if ctx.config.inject_refusal_clarification:
+        extra.append({"role": "system", "content": _REFUSAL_CLARIFICATION})
     return _build_messages(
         ctx, "risk", variables=variables,
         user_text=_render_user(ctx, "risk", variables), extra_system=extra,
@@ -349,7 +457,8 @@ def build_high_risk_messages(ctx: NodeContext) -> list[dict[str, str]]:
         ctx.note_fix("D10")
     return _build_messages(
         ctx, "high_risk", variables=variables,
-        user_text=_render_user(ctx, "high_risk", variables), extra_system=extra,
+        user_text=_render_user(ctx, "high_risk", variables),
+        extra_system=_with_constraint(ctx, extra, branch="high"),
     )
 
 
@@ -374,8 +483,13 @@ def build_medium_risk_messages(ctx: NodeContext) -> list[dict[str, str]]:
             "请根据当前用户表达进行中风险关注：先稳定承接，再简短确认此刻是否安全。"
         )
         ctx.note_fix("D3")
+    extra = _with_constraint(ctx, [], branch="medium")
+    style = _medium_style_message(ctx)
+    if style is not None:
+        extra.append(style)
     return _build_messages(
-        ctx, "medium_risk", variables=variables, user_text=user_text
+        ctx, "medium_risk", variables=variables, user_text=user_text,
+        extra_system=extra,
     )
 
 
@@ -419,7 +533,8 @@ def build_summary_messages(ctx: NodeContext) -> list[dict[str, str]]:
         )
         ctx.note_fix("D4")
     return _build_messages(
-        ctx, "summary", variables=variables, user_text=user_text
+        ctx, "summary", variables=variables, user_text=user_text,
+        extra_system=_with_constraint(ctx, [], branch="summary"),
     )
 
 
@@ -431,7 +546,7 @@ def build_coach_messages(ctx: NodeContext) -> list[dict[str, str]]:
         "coach",
         variables=variables,
         user_text=_render_user(ctx, "coach", variables),
-        extra_system=_extra_system(ctx, for_coach=True),
+        extra_system=_with_constraint(ctx, _extra_system(ctx, for_coach=True), branch="coach"),
         fix_literal_knowledge=not ctx.config.strict_dsl,
     )
 
